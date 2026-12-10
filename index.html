@@ -1337,12 +1337,12 @@ function loginBox(msg){let d=document.getElementById('login');if(!d){d=document.
    <div class="f" style="margin-top:8px"><label>Password</label><input id="lgP" type="password" style="height:32px;width:100%" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="background:#1f3864;color:#fff;flex:1" onclick="doLogin()">Sign in</button><button class="btn" style="flex:1" onclick="doSignup()">First time? Create login</button></div>
    <div id="lgMsg" class="small" style="margin-top:10px;color:#c62828">${msg||''}</div>
-   <div class="small" style="margin-top:12px;color:#7a8594">Your admin must add your email before you can see data. Forgot your password? Ask your admin to reset it.</div></div>`;
+   <div class="small" style="margin-top:12px;color:#7a8594">Only emails your admin has approved can create a login. Forgot your password? Ask your admin to reset it.</div></div>`;
   setTimeout(()=>{const e=document.getElementById('lgE');e&&e.focus()},50)}
 function lgVals(){return {email:document.getElementById('lgE').value.trim().toLowerCase(),password:document.getElementById('lgP').value}}
 async function doLogin(){const v=lgVals();document.getElementById('lgMsg').textContent='Signing in…';const {error}=await SB.auth.signInWithPassword(v);if(error){document.getElementById('lgMsg').textContent=error.message;return}location.reload()}
 async function doSignup(){const v=lgVals();if(v.password.length<8){document.getElementById('lgMsg').textContent='Choose a password of at least 8 characters.';return}
-  const {data,error}=await SB.auth.signUp(v);if(error){document.getElementById('lgMsg').textContent=error.message;return}
+  const {data,error}=await SB.auth.signUp(v);if(error){document.getElementById('lgMsg').textContent=/database error|not_approved|saving new user/i.test(error.message)?'This email is not approved yet. Ask your admin to add it in Users & access, then try again.':/already registered/i.test(error.message)?'A login already exists for this email – use Sign in.':error.message;return}
   if(!data.session){document.getElementById('lgMsg').textContent='Login created. If you were sent a confirmation email, open it, then sign in here.';return}location.reload()}
 async function signOut(){await SB.auth.signOut();location.reload()}
 /* ---------- start: returns true when the dashboard may load ---------- */
