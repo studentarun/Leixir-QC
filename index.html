@@ -3047,6 +3047,91 @@ async function vaMapUp(f){try{const wb=XLSX.read(await f.arrayBuffer(),{type:'ar
   if(s2)XLSX.utils.sheet_to_json(s2,{header:1}).slice(1).forEach(r=>{if(!r[0])return;const p=PARAMS.includes(String(r[2]).trim())?String(r[2]).trim():null;const c=/^y/i.test(String(r[3]||''));VAS().rmap[r[0]]={p:p||rmInfo(r[0]).p,c};n++});
   PMC.clear();VAC=null;saveSet();pVar();toast(n+' codebook rows updated.','Codebook')}catch(e){toast(esc(e.message))}}
 
+
+/* =====================================================================
+   v8 – Adjustment trends (Final QC / internal / both, by day-shift-week-month,
+   trend line + average), absolute % in Pareto + trend of a selection,
+   password management (admin set / reset login, change my password)
+   ===================================================================== */
+let ADJV={per:'day'};
+const isQCk=a=>a.pkind==='QC staff';
+function adjBy(){const m=MS.apk;if(!m)return 'qc';const s=m.sel;const hasQ=s.has('QC staff'),others=m.items.filter(i=>i.v!=='QC staff').some(i=>s.has(i.v));return hasQ&&others?'both':hasQ?'qc':'int'}
+function adjSetBy(b){const m=MS.apk;if(!m)return;m.sel=new Set(m.items.map(i=>i.v).filter(v=>b==='both'||(b==='qc'?v==='QC staff':v!=='QC staff')));delete MS.apid;refresh()}
+const wkStart=k=>k-((D(dayStartMs(k)).getUTCDay()+6)%7);
+const monOf=k=>{const d=D(dayStartMs(k));return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)};
+const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function perKey(per,t){const k=opDay(t);if(per==='day')return k;if(per==='week')return wkStart(k);if(per==='month')return monOf(k);return shiftOf(t)}
+function perKeys(per){if(per==='shift')return SET.shifts.map(s=>s.n);const ks=[];const seen=new Set();for(let k=F.from;k<=F.to;k++){if(!dayPass(k))continue;const x=per==='day'?k:per==='week'?wkStart(k):monOf(k);if(!seen.has(x)){seen.add(x);ks.push(x)}}return ks}
+function perLbl(per,x){if(per==='day')return dayLbl(x)+' '+opDow(x);if(per==='week')return 'wk '+dayLbl(x);if(per==='month'){const [y,m]=String(x).split('-');return MONS[+m-1]+' '+y.slice(2)}return String(x)}
+/* QC done units per period – same source and filters as the original chart */
+function qcDoneBy(per){const M=new Map();R.forEach(r=>{if(r.dept!=='QC'&&!has('base',r.base))return;if(!cfOK(r.c,r.st))return;const k=opDay(r.t);if(!dayPass(k)||!has('base',r.base))return;const x=perKey(per,r.t);M.set(x,(M.get(x)||0)+r.tu)});return M}
+function linFit(ys){const P=ys.map((y,i)=>[i,y]).filter(p=>p[1]!=null&&isFinite(p[1]));if(P.length<3)return null;const n=P.length,sx=P.reduce((s,p)=>s+p[0],0),sy=P.reduce((s,p)=>s+p[1],0),sxx=P.reduce((s,p)=>s+p[0]*p[0],0),sxy=P.reduce((s,p)=>s+p[0]*p[1],0);const d=n*sxx-sx*sx;if(!d)return null;const b=(n*sxy-sx*sy)/d,a=(sy-b*sx)/n;return {a,b,at:i=>a+b*i}}
+/* the trend block – rows = adjustments already filtered; title/ids parametrised so the Pareto can reuse it */
+function adjTrend(host,rows,opt={}){const per=ADJV.per,by=adjBy();const id=opt.id||'at';const keys=perKeys(per);const QD=qcDoneBy(per);
+  const S=new Map(keys.map(k=>[k,{k,q:QD.get(k)||0,uq:0,ui:0,nq:0,ni:0,rows:[]}]));rows.forEach(a=>{const o=S.get(perKey(per,a.t));if(!o)return;if(isQCk(a)){o.uq+=a.tu||0;o.nq++}else{o.ui+=a.tu||0;o.ni++}o.rows.push(a)});
+  const L=keys.map(k=>S.get(k));L.forEach(o=>{o.pq=o.q?o.uq/o.q*100:null;o.pi=o.q?o.ui/o.q*100:null;o.pt=o.q?(o.uq+o.ui)/o.q*100:null;o.l=perLbl(per,o.k)});
+  const TQ=L.reduce((s,o)=>s+o.q,0),TUq=L.reduce((s,o)=>s+o.uq,0),TUi=L.reduce((s,o)=>s+o.ui,0);const avg=TQ?(TUq+TUi)/TQ*100:0;
+  const main=by==='qc'?'pq':by==='int'?'pi':'pt';const fit=per==='shift'?null:linFit(L.map(o=>o[main]));
+  const delta=fit&&L.length>1?fit.at(L.length-1)-fit.at(0):null;
+  const seg=(v,l)=>`<button class="${by===v?'on':''}" onclick="adjSetBy('${v}')">${l}</button>`;const sp=(v,l)=>`<button class="${per===v?'on':''}" onclick="ADJV.per='${v}';refresh()">${l}</button>`;
+  host.innerHTML=`<div class="card"><h3 style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${esc(opt.title||'Adjustment % trend')} <span class="seg">${seg('qc','Final QC')}${seg('int','Internal')}${seg('both','Both (total)')}</span><span class="seg">${sp('day','Day')}${sp('shift','Shift')}${sp('week','Week')}${sp('month','Month')}</span></h3>
+   <div class="sub">Adjusted units ÷ QC done units in each ${per}. <b>Final QC</b> = posted by people of type “QC staff”; <b>Internal</b> = everyone else (other staff, system users). ${by==='both'?'Bars are stacked: Final QC + Internal = total.':''} Dotted = average for the range (${fmt(avg,2)}%)${fit?`; dashed = trend line (${delta>0?'rising':'falling'} ${fmt(Math.abs(delta),2)} pp over the range)`:''}. Click a bar for its adjustments.</div>
+   <div class="kpis" style="margin:8px 0">${KP('QC done units',fmt(TQ))}${by!=='int'?KP('Final QC adjustment %',TQ?fmt(TUq/TQ*100,2)+'%':'–',`<div class="s">${fmt(TUq)} units · ${fmt(L.reduce((s,o)=>s+o.nq,0))} adjustments</div>`,CG):''}${by!=='qc'?KP('Internal adjustment %',TQ?fmt(TUi/TQ*100,2)+'%':'–',`<div class="s">${fmt(TUi)} units · ${fmt(L.reduce((s,o)=>s+o.ni,0))} adjustments</div>`,CY):''}${by==='both'?KP('Total adjustment %',fmt(avg,2)+'%','<div class="s">Final QC + internal</div>',CR):''}</div>
+   <div class="ch tall" style="height:340px"><canvas id="${id}1"></canvas></div><details class="dtl"><summary>Data table</summary><div id="${id}T"></div></details></div>`;
+  const ds=[];if(by!=='int')ds.push({label:'Final QC %',data:L.map(o=>o.pq),backgroundColor:CG,stack:'s',order:2});if(by!=='qc')ds.push({label:'Internal %',data:L.map(o=>o.pi),backgroundColor:CY,stack:'s',order:2});
+  if(fit)ds.push({type:'line',label:'Trend',data:L.map((_,i)=>Math.max(0,fit.at(i))),borderColor:'#230D3E',borderDash:[7,5],borderWidth:2,pointRadius:0,order:0,stack:'tr'});
+  ds.push({type:'line',label:'Average',data:L.map(()=>avg),borderColor:CR,borderDash:[2,4],borderWidth:2,pointRadius:0,order:0,stack:'av'});
+  chart(id+'1',{type:'bar',stacked:true,ytitle:'% of QC done units',data:{labels:L.map(o=>o.l),datasets:ds},
+    labelFmt:(v,c)=>{const ds_=c.chart.data.datasets[c.datasetIndex];if(ds_.type==='line')return '';const o=L[c.dataIndex];if(by==='both'){return c.datasetIndex===1&&o.pt!=null?fmt(o.pt,1)+'%':''}return v==null?'':fmt(v,1)+'%'},
+    options:{plugins:{datalabels:{display:c=>L.length<=45,anchor:'end',align:'end',color:'#191919',font:{size:9}}}},
+    tips:{footer:it=>{const o=L[it[0].dataIndex];return `QC done ${fmt(o.q)} units\nFinal QC ${fmt(o.uq)} units (${o.pq==null?'–':fmt(o.pq,2)+'%'}) · internal ${fmt(o.ui)} units (${o.pi==null?'–':fmt(o.pi,2)+'%'})\nTotal ${o.pt==null?'–':fmt(o.pt,2)+'%'}`}},
+    click:i=>drill((opt.title||'Adjustments')+' · '+L[i].l,L[i].rows,ACOLS)});
+  document.getElementById(id+'T').innerHTML=table([{h:per[0].toUpperCase()+per.slice(1),k:'l'},{h:'QC done units',k:'q',n:1},{h:'Final QC adj. units',k:'uq',n:1},{h:'Final QC %',k:'pq',n:1,f:v=>v==null?'–':fmt(v,2)+'%'},{h:'Internal adj. units',k:'ui',n:1},{h:'Internal %',k:'pi',n:1,f:v=>v==null?'–':fmt(v,2)+'%'},{h:'Total %',k:'pt',n:1,f:v=>v==null?'–':fmt(v,2)+'%'},{h:'Trend %',k:'tr',n:1,f:v=>v==null?'–':fmt(v,2)+'%'}],
+    L.map((o,i)=>Object.assign({},o,{tr:fit?fit.at(i):null})),r=>drill('Adjustments · '+r.l,r.rows,ACOLS),{total:{l:'Total',q:TQ,uq:TUq,pq:TQ?TUq/TQ*100:null,ui:TUi,pi:TQ?TUi/TQ*100:null,pt:avg}});
+  return {TQ,TU:TUq+TUi,avg}}
+function aDaily(){const el=document.getElementById('aDaily');if(!el)return;adjTrend(el,adjRows(),{title:'Adjustment % trend',id:'at'});
+  const extra=document.createElement('div');el.appendChild(extra);
+  const per=ADJV.per,keys=perKeys(per),QD=qcDoneBy(per),rows=adjRows();const U=new Map(),N=new Map();rows.forEach(a=>{const x=perKey(per,a.t);U.set(x,(U.get(x)||0)+(a.tu||0));N.set(x,(N.get(x)||0)+1)});
+  extra.innerHTML=sec('','Adjustments posted vs QC done – volume by '+per,'Units. Click a bar for its adjustments.','<div class="ch"><canvas id="ad1"></canvas></div>');
+  const tr=keys.map(k=>({k,l:perLbl(per,k),q:QD.get(k)||0,a:U.get(k)||0,n:N.get(k)||0}));
+  chart('ad1',{type:'bar',ytitle:'units',data:{labels:tr.map(r=>r.l),datasets:[{label:'QC done units',data:tr.map(r=>r.q),backgroundColor:CF},{label:'Adjusted units posted',data:tr.map(r=>r.a),backgroundColor:CR}]},
+    labelFmt:(v,c)=>c.datasetIndex===1&&tr[c.dataIndex].q?fmt(tr[c.dataIndex].a/tr[c.dataIndex].q*100,1)+'%':'',options:{plugins:{datalabels:{display:()=>tr.length<=45}}},
+    tips:{footer:it=>{const r=tr[it[0].dataIndex];return `Adjustments posted: ${fmt(r.n)}\nAdjustment %: ${r.q?fmt(r.a/r.q*100,2):'–'}%`}},click:i=>drill('Adjustments · '+tr[i].l,rows.filter(a=>perKey(per,a.t)===tr[i].k),ACOLS)})}
+/* Pareto: absolute % of QC done + trend of the current selection */
+aPareto=(function(orig){return function(){orig();const host=document.getElementById('aPareto');if(!host)return;
+  const QD=qcDoneBy('day');let TQ=0;QD.forEach(v=>TQ+=v);let rows=adjRows();const ord=PORD[PAR2.mode];PAR2.path.forEach(p=>{rows=rows.filter(a=>PDIM[p.d].f(a)===p.v)});
+  const all=adjRows(),TUall=all.reduce((s,a)=>s+(a.tu||0),0),TUsel=rows.reduce((s,a)=>s+(a.tu||0),0);
+  const dim=ord[PAR2.path.length],D_=PDIM[dim];const M=new Map();rows.forEach(a=>{const k=D_.f(a);let o=M.get(k);if(!o){o={k,l:D_.l(a),n:0,u:0,rows:[]};M.set(k,o)}o.n++;o.u+=a.tu||0;o.rows.push(a)});
+  const list=[...M.values()].sort((a,b)=>b.n-a.n);const T=list.reduce((s,x)=>s+x.n,0)||1;let c=0;list.forEach(x=>{c+=x.n;x.cum=c/T*100;x.p=x.n/T*100;x.pu=TUsel?x.u/TUsel*100:0;x.abs=TQ?x.u/TQ*100:null});
+  const last=PAR2.path.length+1>=ord.length;const go_=x=>{if(last)drill(PAR2.path.map(p=>p.l).concat([x.l]).join(' › '),x.rows,ACOLS);else{PAR2.path.push({d:dim,v:x.k,l:x.l});aPareto()}};
+  const sub=host.querySelector('.sub');if(sub)sub.insertAdjacentHTML('beforeend',` <b>Adjustment % of QC done:</b> all ${TQ?fmt(TUall/TQ*100,2)+'%':'–'}${PAR2.path.length?` · ${esc(PAR2.path.map(p=>p.l).join(' › '))} ${TQ?fmt(TUsel/TQ*100,2)+'%':'–'} (${fmt(TUall?TUsel/TUall*100:0,1)}% of all adjusted units)`:''}.`);
+  const ch=Chart.getChart('ap1');if(ch){ch.options.plugins.tooltip.callbacks.footer=it=>{const x=list[it[0].dataIndex];return `${fmt(x.u)} adjusted units\n${fmt(x.p,1)}% of adjustments · cumulative ${fmt(x.cum,1)}%\n${x.abs==null?'':fmt(x.abs,2)+'% of QC done units'}`};ch.update('none')}
+  document.getElementById('ap1T').innerHTML=table([{h:D_.n[0].toUpperCase()+D_.n.slice(1),k:'l'},{h:'Adjustments',k:'n',n:1},{h:'Adjusted units',k:'u',n:1},{h:'% of adjustments',k:'p',n:1,f:v=>fmt(v,1)+'%'},{h:'% of adjusted units',k:'pu',n:1,f:v=>fmt(v,1)+'%'},{h:'Adjustment % of QC done',k:'abs',n:1,f:v=>v==null?'–':fmt(v,2)+'%'},{h:'Cumulative %',k:'cum',n:1,f:v=>fmt(v,1)+'%'}],list,go_,{limit:60,total:{l:'Total',n:T,u:TUsel,p:100,pu:100,abs:TQ?TUsel/TQ*100:null}});
+  let tr=document.getElementById('apTrend');if(!tr){tr=document.createElement('div');tr.id='apTrend';host.appendChild(tr)}
+  adjTrend(tr,rows,{title:'Trend – '+(PAR2.path.length?PAR2.path.map(p=>p.l).join(' › '):'all adjustments in view'),id:'apt'})}})(aPareto);
+
+/* ---------- passwords ---------- */
+let LOGINS=null;
+async function loginStatus(){try{const {data,error}=await SB.rpc('admin_login_status');if(error)throw error;LOGINS=new Map((data||[]).map(r=>[String(r.email).toLowerCase(),r]))}catch(e){LOGINS=null}return LOGINS}
+usersFill=(function(orig){return async function(){await orig();const el=document.getElementById('uaCard');if(!el)return;await loginStatus();
+  const head=el.querySelector('thead tr');if(head&&!head.querySelector('.lgh')){const th=document.createElement('th');th.className='lgh';th.textContent='Sign-in';head.insertBefore(th,head.lastElementChild)}
+  el.querySelectorAll('tbody tr').forEach((tr,i)=>{const tds=tr.children;if(!tds.length)return;const td=document.createElement('td');td.style.whiteSpace='nowrap';tr.insertBefore(td,tr.lastElementChild);if(i===0)return;
+    const em=(tds[4]&&tds[4].innerText||'').trim().toLowerCase();if(!em||!em.includes('@'))return;const js=em.replace(/'/g,"\\'");
+    if(!LOGINS){td.innerHTML='<span class="small" title="Run the v8 database additions to enable">–</span>';return}
+    const L=LOGINS.get(em);td.innerHTML=(L?(L.confirmed?`<span class="tag" style="background:#e5f6ee;color:#1d7a4d">Active</span>`:`<span class="tag" style="background:#fff4dc;color:#8a5a00">Waiting</span>`)+(L.last_sign_in?` <span class="small">${esc(fmtTS(L.last_sign_in))}</span>`:''):'<span class="small">not created yet</span>')+
+      (L?` <button class="btn" onclick="pwSet('${js}')">🔑 Set password</button> <button class="btn" onclick="pwReset('${js}')">↺ Reset login</button>`:'')})}})(usersFill);
+function pwDialog(title,msg,onOk){const d=document.createElement('div');d.className='annov';d.style.zIndex=9999;d.innerHTML=`<div class="anncard" style="max-width:420px"><h3 style="margin:0 0 6px">${esc(title)}</h3><div class="sub" style="margin-bottom:10px">${msg}</div>
+  <input type="password" id="pw1" placeholder="New password (min 8 characters)" autocomplete="new-password" style="width:100%;height:34px;margin-bottom:8px"><input type="password" id="pw2" placeholder="Type it again" autocomplete="new-password" style="width:100%;height:34px">
+  <label class="small" style="display:block;margin:6px 0"><input type="checkbox" onchange="document.getElementById('pw1').type=document.getElementById('pw2').type=this.checked?'text':'password'"> Show</label><div id="pwMsg" class="small" style="color:${CR};min-height:16px"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="btn" id="pwNo">Cancel</button><button class="btn pri" id="pwOk">Save password</button></div></div>`;document.body.appendChild(d);
+  const msgEl=d.querySelector('#pwMsg');d.querySelector('#pwNo').onclick=()=>d.remove();d.querySelector('#pwOk').onclick=async()=>{const a=d.querySelector('#pw1').value,b=d.querySelector('#pw2').value;if(a.length<8){msgEl.textContent='Use at least 8 characters.';return}if(a!==b){msgEl.textContent='The two passwords do not match.';return}
+    d.querySelector('#pwOk').disabled=true;msgEl.style.color='#555';msgEl.textContent='Saving…';const err=await onOk(a);if(err){d.querySelector('#pwOk').disabled=false;msgEl.style.color=CR;msgEl.textContent=err}else d.remove()};setTimeout(()=>d.querySelector('#pw1').focus(),50)}
+function pwSet(email){pwDialog('Set password – '+email,'Sets a new password for this login and marks the email as confirmed. Tell the person the password privately; they can change it after signing in (menu → Change my password).',async pw=>{const {data,error}=await SB.rpc('admin_set_password',{p_email:email,p_password:pw});if(error)return error.message;if(data==='no_login')return 'This person has not created a login yet – use “First time? Create login” on the sign-in page.';toast('Password set for '+esc(email)+'.','Users & access');usersFill();return null})}
+async function pwReset(email){if(email===(ME&&ME.email))return alert('You cannot reset your own login here – use Change my password.');if(!confirm('Reset the login for '+email+'?\n\nTheir sign-in account and password are removed (their access, role and all data stay). They then click “First time? Create login” on the sign-in page with the same email and choose a new password.'))return;
+  const {data,error}=await SB.rpc('admin_remove_login',{p_email:email});if(error)return alert(error.message);toast(data==='no_login'?'There was no login to reset.':'Login reset – '+esc(email)+' can now create it again with a new password.','Users & access');usersFill()}
+function pwMine(){closeMenus&&closeMenus();pwDialog('Change my password','Choose a new password for '+esc(ME&&ME.email||'')+'. You stay signed in.',async pw=>{const {error}=await SB.auth.updateUser({password:pw});if(error)return /same/i.test(error.message)?'That is your current password – choose a different one.':error.message;toast('Your password has been changed.','Account');return null})}
+umRender=(function(orig){return function(){orig();const el=document.getElementById('umenu');if(!el||!CLOUD||!ME||el.querySelector('.pwMine'))return;const b=document.createElement('a');b.className='pwMine';b.textContent='🔑 Change my password';b.onclick=pwMine;const so=[...el.querySelectorAll('#umPan a')].find(x=>/sign out/i.test(x.textContent));if(so)so.parentNode.insertBefore(b,so);else el.appendChild(b)}})(umRender);
+
 /* ================= boot ================= */
 buildNav();
 function ensureSeed(){return; /* no built-in sample data: the file is published, so it must never carry Labtrac data */
