@@ -3181,7 +3181,7 @@ cloudLoad=(function(orig){return async function(){const r=await orig.apply(this,
 /* ---------- helpers ---------- */
 const csCfKey=re=>{const ks=Object.keys((CS.fac&&CS.fac.cfkeys)||{});return ks.find(k=>re.test(k))||null};
 const csDomKey=()=>csCfKey(/domain/i);
-const csCaseKey=()=>csCfKey(/case_?(no|num)/i)||csCfKey(/case/i);
+const csCaseKey=()=>csCfKey(/case[ _]?(no|num)/i)||csCfKey(/case/i);
 const csLbl=k=>String(k).replace(/^cf_/,'').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 const csT=s=>{if(!s)return '';const d=new Date(String(s).replace(' ','T')+'Z');if(isNaN(d))return esc(s);return pad(d.getUTCDate())+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+'-'+String(d.getUTCFullYear()).slice(2)+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())};
 const csTZ=()=>((CS.sync&&CS.sync.settings&&CS.sync.settings.tz)||'Desk365 time');
@@ -3261,12 +3261,12 @@ async function csExport(){toast('Preparing CSV…','Tickets');const all=[];for(l
   csvDownload('Desk365 tickets.csv',head,rows)}
 
 /* ---------- refresh (manual) ---------- */
-async function csRefresh(force){if(CS.busy)return;CS.busy=true;const b=document.getElementById('tkRef')||document.getElementById('dsRef');if(b){b.disabled=true;b.textContent='Refreshing…'}
+async function csRefresh(force){if(CS.busy)return;CS.busy=true;const b=document.getElementById('tkRef')||document.getElementById('dsRef');if(b){b.disabled=true;b.textContent='Refreshing…'}toast('Fetching changes from Desk365. Desk365 allows about 20 calls a minute, so a refresh can take up to 2 minutes – you can keep working meanwhile.','Desk365')
   try{const {data,error}=await SB.functions.invoke('desk365',{body:{action:'sync',force:!!force}});if(error)throw error;
     if(data&&data.skipped==='ran recently'){toast('Desk365 was refreshed less than a minute ago – showing the latest data.','Desk365');await csSyncRow();CS.busy=false;refresh();return}
     if(data&&data.skipped)toast('A refresh is already running – it will finish shortly.','Desk365');
     // wait for the background run to finish
-    for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,i<5?1500:3000));const s=await csSyncRow();const el=document.getElementById('tkSync');if(el)el.innerHTML=csSyncLine();if(!s||!s.running_since)break}
+    for(let i=0;i<70;i++){await new Promise(r=>setTimeout(r,i<5?2000:3000));const s=await csSyncRow();const el=document.getElementById('tkSync');if(el)el.innerHTML=csSyncLine();if(!s||!s.running_since)break}
     const s=CS.sync||{};const lr=(s.stats||{}).last_run||{};
     if(s.last_error)toast('Desk365: '+esc(s.last_error),'Refresh');else toast(`${fmt(lr.tickets||0)} new or changed tickets, ${fmt(lr.threads||0)} conversations updated.`,'Desk365 refreshed');
     await csFacets(true)}catch(e){toast('Refresh failed: '+esc(e.message||e),'Desk365')}
@@ -3309,13 +3309,13 @@ async function csSyncPage(pg){pg.innerHTML='<div class="card"><div class="small"
   const st=s.stats||{},lr=st.last_run||{},set=s.settings||{};
   const {data:users}=await SB.from('users_access').select('email,role,active,cs_view').order('email');
   pg.innerHTML=`<div class="kpis">${KP('Tickets stored',fmt(st.tickets||0),`<div class="s">newest update ${esc(st.newest||'—')}</div>`)}${KP('With conversation',fmt(st.threads||0),`<div class="s">${fmt(st.messages||0)} messages</div>`)}${KP('Activities',fmt(st.activities||0))}${KP('Last refresh',s.last_ok?esc(fmtTS(s.last_ok)):'never',s.last_error?`<div class="s red">${esc(s.last_error)}</div>`:`<div class="s">${fmt(lr.tickets||0)} tickets · ${fmt(lr.calls||0)} API calls</div>`,s.last_error?CR:CG)}${KP('API calls today',fmt(s.calls_day===new Date().toISOString().slice(0,10)?s.calls:0))}</div>
-  <div class="grid2"><div class="card"><h3>Refresh from Desk365</h3><div class="sub">Read only – nothing is ever written to Desk365. There is no schedule: data is fetched only when someone clicks Refresh (here or on Tickets) or opens a ticket for the first time. Each click fetches tickets changed since the last refresh (up to 4,000) and the conversations of recently changed tickets; click again to continue a large catch-up.</div>
+  <div class="grid2"><div class="card"><h3>Refresh from Desk365</h3><div class="sub">Read only – nothing is ever written to Desk365. There is no schedule: data is fetched only when someone clicks Refresh (here or on Tickets) or opens a ticket for the first time. Each click fetches tickets changed since the last refresh and the conversations of a few recently changed tickets. Desk365 allows about 20 calls a minute, so calls are paced (about 1 every 3 seconds) and a refresh can take up to 2 minutes; click again to continue a large catch-up. Import the CSV export first for history – it needs no API calls.</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn pri" id="dsRef">↻ Refresh now</button><button class="btn" id="dsTest">Test connection</button></div><div id="dsTestR" class="small"></div>
     <div class="small">Next refresh starts from: <b>${esc(s.cursor||set.start||'—')}</b></div></div>
    <div class="card"><h3>Settings</h3><div class="fgrid">
     <label>Start date for the first refresh<input type="date" id="dsStart" value="${esc(String(set.start||'').slice(0,10))}"></label>
     <label>Fetch conversations for tickets changed in the last (days)<input type="number" min="0" max="365" id="dsDays" value="${esc(set.thread_days??30)}"></label>
-    <label>Conversations fetched per refresh<input type="number" min="0" max="200" id="dsPer" value="${esc(set.per_run_threads??40)}"></label>
+    <label>Conversations fetched per refresh<input type="number" min="0" max="200" id="dsPer" value="${esc(set.per_run_threads??10)}"></label>
     <label>Desk365 time zone (as shown on tickets)<input id="dsTz" value="${esc(set.tz||'UTC')}" placeholder="e.g. EST or IST"></label>
     <label>“Open in Desk365” link ({n} = ticket number)<input id="dsUrl" value="${esc(set.open_url||'')}" placeholder="https://easydentsupport.desk365.io/…{n}"></label></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="dsSave">Save settings</button><button class="btn" id="dsRestart" title="Fetch everything again from the start date">Re-fetch from start date</button></div></div></div>
@@ -3342,7 +3342,7 @@ const CSV_STD={'Ticket Number':'ticket_number','Subject':'subject','Status':'sta
 const CSV_EXTRA={'Ticket Merged To':'merged_to','Resolved By':'resolved_by','Closed By':'closed_by','Updated By':'updated_by','First Assigned Duration (mins)':'first_assigned_duration','Closed Duration (mins)':'closed_duration','First Reply Within SLA':'first_reply_within_sla'};
 const CSV_SKIP=new Set(['Billable Time(mins)','Total Time(mins)','Closed By Type','Updated By Type','Work Phone','Mobile Phone','Company Domains']);
 function csMapCsv(r){const o={custom_fields:{},extra:{}};for(const [k,v0] of Object.entries(r)){const v=typeof v0==='string'?v0.trim():v0;if(v===''||v===null||v===undefined||CSV_SKIP.has(k))continue;
-    if(CSV_STD[k]){const f=CSV_STD[k];o[f]=/_on$|_time$|due_date/.test(f)?csDate(v):v}else if(CSV_EXTRA[k])o.extra[CSV_EXTRA[k]]=v;else o.custom_fields['cf_'+k.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')]=v}
+    if(CSV_STD[k]){const f=CSV_STD[k];o[f]=/_on$|_time$|due_date/.test(f)?csDate(v):v}else if(CSV_EXTRA[k])o.extra[CSV_EXTRA[k]]=v;else o.custom_fields[k==='Source.1'?'cf_Source':'cf_'+k]=v}  // same names Desk365's API uses (cf_Domain, cf_Case Number …)
   o.ticket_number=+o.ticket_number;if(o.status)o.status=String(o.status).toLowerCase();if(o.priority)o.priority={low:1,medium:5,high:10,urgent:20}[String(o.priority).toLowerCase()]||null;
   if(o.description){o.description_text=String(o.description).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/[ \t]+/g,' ').replace(/\s*\n\s*/g,'\n').trim().slice(0,20000);delete o.description}
   if(o.completed_within_sla!==undefined)o.completed_within_sla=/^y/i.test(o.completed_within_sla)?true:/^n/i.test(o.completed_within_sla)?false:null;
