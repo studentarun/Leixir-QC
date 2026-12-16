@@ -209,6 +209,37 @@ details.dtl{margin-top:8px}details.dtl summary{cursor:pointer;color:#663399;font
 .empty{text-align:center;padding:36px 20px}.empty .btn{margin-top:12px}.ptab{width:100%;margin-top:10px;border-collapse:collapse}.ptab td{padding:6px 4px;border-top:1px solid #f0ecf6}.ptab td:last-child{text-align:right;font-weight:600}
 @media (max-width:820px){.fgrid{grid-template-columns:1fr}.stp .st span{font-size:10px}.anncard{max-height:96vh}.annbd h2{font-size:19px}.icards{grid-template-columns:1fr}}
 .stt th,.ptab th,.mbox th{position:static}
+/* ---------- v9 customer service / tickets ---------- */
+.tkbar .f select{max-width:220px}.tkbar .chk{display:flex;align-items:center;gap:6px;height:34px;font-size:13px;white-space:nowrap}
+.tkhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}.tkact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tkk{margin-bottom:10px}.tkt td{vertical-align:top}.tkt th.sort{cursor:pointer;user-select:none}.tksub{max-width:520px}.tksub .s1{font-weight:600;color:#1f1733;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tksub .s2{font-size:12px;color:#6b6480;margin-top:2px}.nw{white-space:nowrap}.mut{color:#9a93ad}.red{color:#b3261e}.green{color:#1d7a4d}.amb{color:#9a6a00}
+.tag.miss{background:#fff4dc;color:#8a5a00}.tag.ok{background:#e5f6ee;color:#1d7a4d}.tag.bad{background:#fde8e7;color:#b3261e}
+.tkst.st-open{background:#e6f3fb;color:#1769a0}.tkst.st-pend{background:#fff4dc;color:#8a5a00}.tkst.st-res{background:#e5f6ee;color:#1d7a4d}.tkst.st-clo{background:#eef0f4;color:#4d5566}
+.tkpage{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.tktop{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;flex-wrap:wrap}.tkttl{flex:1;min-width:220px}.tkttl h2{margin:2px 0 0;font-size:20px;color:#230D3E;line-height:1.3}
+.tkgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}.tktabs{margin-bottom:10px}
+.tkmsg{border:1px solid #ece7f3;border-left:4px solid #c9c2d8;border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.tkmsg.agent{border-left-color:#663399;background:#faf7fd}.tkmsg.note{border-left-color:#E8A317;background:#fffaf0}.tkmsg.pnote{border-left-color:#2BB3A3;background:#f2fbfa}.tkmsg.fwd{border-left-color:#2F9BD6}
+.tkmsg .mh{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}.tkmsg .av{width:30px;height:30px;border-radius:50%;background:#efe8f8;color:#4b2483;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.tkmsg .mb{font-size:13.5px;line-height:1.55;color:#1f1733;white-space:normal;overflow-wrap:anywhere}.tkatt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tkatt a{font-size:12px;background:#f4f1f9;border-radius:6px;padding:3px 8px;color:#4b2483;text-decoration:none}
+.tag.k-agent{background:#efe8f8;color:#4b2483}.tag.k-note{background:#fff0cc;color:#8a5a00}.tag.k-pnote{background:#dff5f2;color:#146b61}.tag.k-contact{background:#eef0f4;color:#4d5566}.tag.k-fwd{background:#e6f3fb;color:#1769a0}
+.tkside h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#6b6480;margin:14px 0 6px}.tkside h3:first-child{margin-top:0}
+.tkside .pr{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #f3f0f8;font-size:13px}.tkside .pr span{color:#6b6480}.tkside .pr b{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.tkacts .ac{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid #f3f0f8;font-size:13px}
+@media (max-width:860px){.tkgrid{grid-template-columns:1fr}.tksub{max-width:none}.tksub .s1{white-space:normal}.tkt th:nth-child(5),.tkt td:nth-child(5),.tkt th:nth-child(7),.tkt td:nth-child(7),.tkt th:nth-child(8),.tkt td:nth-child(8){display:none}.tkacts .ac{grid-template-columns:1fr}}
+/* ---------- v10 SLA ---------- */
+.slagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:14px}.slac{cursor:pointer;margin:0;border-top:3px solid #e6e0ef}.slac.on{border-top-color:var(--pur);box-shadow:0 0 0 2px #e4d8f4,var(--card-sh)}
+.slac .h{display:flex;flex-direction:column;gap:2px;min-height:48px}.slac .v{font-size:28px;font-weight:700;margin:6px 0 2px}.slab{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.slab .tag{cursor:pointer}
+.srname{font-size:16px;font-weight:600;border:1px solid #e6e0ef;border-radius:8px;height:34px;padding:0 10px;min-width:260px}.sr4{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.wl{display:flex;flex-direction:column;font-size:12px;color:#6b6480;gap:3px}.wl select{min-height:84px;font-size:12.5px}
+.dows{display:flex;flex-wrap:wrap;gap:4px 10px}.calrow{border-top:1px solid #f1edf7;padding-top:10px;margin-top:10px}
+@media (max-width:860px){.srname{min-width:0;width:100%}}
+.srule .fgrid,.card .sr4{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px 14px}
+.srule .fgrid>label,.card .sr4>label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#6b6480;min-width:0}
+.srule .fgrid>label>select,.srule .fgrid>label>input,.card .sr4>label>input,.card .sr4>label>select{width:100%;height:34px;border:1px solid #d9d3e6;border-radius:8px;padding:0 8px;font-size:13px;color:#1f1733;background:#fff;min-width:0}
+.srule .tgt{display:flex;gap:6px;align-items:center}.srule .tgt input{width:90px!important}.srule .tgt2{font-size:12.5px;color:#1f1733;display:flex;gap:6px;align-items:center;margin-top:2px}
+.srule .fgrid>label.wide{grid-column:1/-1}
 </style></head><body class="pre">
 <script type="application/json" id="seedPD">{"Booking": "BOOKSHIP", "Case Design": "DESIGN", "3D Printing": "3DPRINT", "Model Match": "CADCAM", "Final QC": "QC", "Polish and Touch up": "FINISH", "Washing": "FINISH", "Nest & Mill": "CADCAM", "Depuck & Sinter": "CADCAM", "Crown & Model Match": "CADCAM", "Seat & Finish": "FINISH", "SF In-process QC": "QC", "Sand Blasting 1": "FINISH", "Stain & Glaze": "FINISH", "SG In-process QC": "QC", "Sand Blasting 2": "FINISH", "Abutment Modification": "IMPC&B", "Implant Seat & Finish": "IMPC&B", "Implant SB1": "IMPC&B", "Implant Stain & Glaze": "IMPC&B", "Implant Polish & Touchup": "IMPC&B", "Implant SB2+washing": "IMPC&B", "Implant anodizing+Luting": "IMPC&B", "Bonding Denture": "REMDIGI", "Denture Finishing": "REMDIGI", "Seal & Cure": "REMDIGI", "Denture Polishing": "REMDIGI", "Nesting Denture": "CADCAM", "Cleaning Denture": "CADCAM", "Scanning": "CADCAM", "Implant Full Kitting": "IMPC&B", "Wax S/F": "FINISH", "Invest/Press": "FINISH", "Divest": "FINISH", "Washing & ETCH": "FINISH", "Invoice / Packing / Shipment": "INVOICE", "Nest & Mill Custom Abutment": "IMPC&B", "Case Design 2": "DESIGN", "Abutment QC & Labelling": "IMPC&B", "Implant 3D printing": "3DPRINT", "Build for Cutback": "FINISH", "Contouring": "FINISH", "Sand Blasting 1a": "FINISH", "Implant Scanning": "IMPC&B", "Abutment & Crown Design QC": "IMPC&B", "Implant Build For Cutback": "IMPC&B", "Implant Contouring": "IMPC&B", "Seat & Finish For Reduction Coping": "FINISH", "PMMA Contouring": "FINISH", "Implant Abutment Seat & Finish": "IMPC&B", "Finishing & Polishing": "REMDIGI", "Thermopressing": "REMDIGI", "Implant Scanning 1": "IMPC&B", "PMMA Polish": "FINISH", "Contour": "FINISH", "Articulation": "FINISH", "3D Printing DC": "3DPRINT", "Depuck & Finish": "CADCAM", "Sintering": "CADCAM", "Post Sinter QC": "FINISH", "Impression Pouring": "MODEL", "Model Preparation": "MODEL", "Die Trimming": "MODEL", "Articulation-Physical Case": "MODEL", "Final QA-Physical Case": "MODEL", "Case Design Implant": "3DPRINT", "Booking and Outsource": "BOOKSHIP", "Pink Porcelein Addon": "FINISH", "Case Design Imlant 1": "IMPC&B", "Implant 3D printing 1": "3DPRINT", "Case Planning": "IMPC&B", "Case Planning-EDDC": "IMPC&B", "Implant SB1a": "IMPC&B", "Case Design Implant 2": "IMPC&B", "Depuck": "CADCAM", "Wax S/F + Press": "FINISH"}</script>
 <div id="busy">Working…</div>
@@ -2721,7 +2752,7 @@ pMe=(function(orig){return async function(){await orig();if(!CLOUD||!ME||CUR!=='
   T.cols=T.cols.concat([{h:'Ideas',k:'idn',n:1},{h:'Projects done',k:'idd',n:1},{h:'Idea points',k:'idp',n:1}]);T.rows.forEach(r=>{const s=ideaScore(r.c);r.idn=s.n;r.idd=s.done;r.idp=s.p});tw.innerHTML=tInner(tw.id)}})(pMe);
 
 /* ---------- wiring ---------- */
-refresh=(function(orig){return function(){if(CUR==='ann'){pAnn();return}if(CUR==='ideas'){pIdeas();return}return orig()}})(refresh);
+refresh=(function(orig){return function(){if(CUR==='ann'||CUR==='ideas'){try{fSummary()}catch(e){}}if(CUR==='ann'){pAnn();return}if(CUR==='ideas'){pIdeas();return}return orig()}})(refresh);
 go=(function(orig){return function(k,sub){if(k==='ideas'&&sub)IDV=null;return orig(k,sub)}})(go);
 cloudLoad=(function(orig){return async function(){await orig();await Promise.all([annLoad(),ideasLoad()]);if(ME.role==='admin'){try{const {data}=await SB.from('users_access').select('*');UA_ALL=data||[]}catch(e){}}}})(cloudLoad);
 subscribeLive=(function(orig){return function(){orig();try{SB.channel('qc-ann').on('postgres_changes',{event:'*',schema:'public',table:'announcements'},async()=>{await annLoad();annShow();if(CUR==='ann')pAnn()})
@@ -2827,7 +2858,7 @@ const caseArch=o=>{const g=CFDEF.find(d=>d[0]==='cf_arch');return g?String(g[2](
 /* ---------- page ---------- */
 {const k=NAV.findIndex(n=>n[0]==='ann');NAV.splice(k<0?NAV.length:k,0,['var','Variation analytics',[['an','Analysts'],['mix','Type of rework'],['strat','Stratify'],['bias','Bias'],['rmk','Remakes & escapes'],['more','More views'],['map','Codebook']]])}
 SUB.var='an';if(ROLE_DEF_PAGES.tl&&!ROLE_DEF_PAGES.tl.includes('var'))ROLE_DEF_PAGES.tl.push('var');
-refresh=(function(orig){return function(){if(CUR==='var'){cfBar();pVar();return}return orig()}})(refresh);
+refresh=(function(orig){return function(){if(CUR==='var'){try{fSummary()}catch(e){}cfBar();pVar();return}return orig()}})(refresh);
 function vaBar(){const today=G.max;const shifts=SET.shifts.map(s=>s.n);
   return `<div class="card fbar">
    <div class="f"><label>From</label><input type="date" value="${dayInp(F.from)}" onchange="F.from=inpDay(this.value);pVar()"></div><div class="f"><label>To</label><input type="date" value="${dayInp(F.to)}" onchange="F.to=inpDay(this.value);pVar()"></div>
@@ -3131,6 +3162,363 @@ async function pwReset(email){if(email===(ME&&ME.email))return alert('You cannot
   const {data,error}=await SB.rpc('admin_remove_login',{p_email:email});if(error)return alert(error.message);toast(data==='no_login'?'There was no login to reset.':'Login reset – '+esc(email)+' can now create it again with a new password.','Users & access');usersFill()}
 function pwMine(){closeMenus&&closeMenus();pwDialog('Change my password','Choose a new password for '+esc(ME&&ME.email||'')+'. You stay signed in.',async pw=>{const {error}=await SB.auth.updateUser({password:pw});if(error)return /same/i.test(error.message)?'That is your current password – choose a different one.':error.message;toast('Your password has been changed.','Account');return null})}
 umRender=(function(orig){return function(){orig();const el=document.getElementById('umenu');if(!el||!CLOUD||!ME||el.querySelector('.pwMine'))return;const b=document.createElement('a');b.className='pwMine';b.textContent='🔑 Change my password';b.onclick=pwMine;const so=[...el.querySelectorAll('#umPan a')].find(x=>/sign out/i.test(x.textContent));if(so)so.parentNode.insertBefore(b,so);else el.appendChild(b)}})(umRender);
+
+
+/* =====================================================================
+   v9 – Customer service: Desk365 tickets (read only, manual refresh)
+   Tickets list · Desk365-style ticket page · Desk365 refresh & access (admin)
+   ===================================================================== */
+{const k=NAV.findIndex(n=>n[0]==='ann');NAV.splice(k<0?NAV.length:k,0,['cs','Customer service',[['tk','Tickets'],['sync','Desk365 refresh & access']]])}
+SUB.cs='tk';
+let CS={f:{q:'',status:[],type:'',category:'',assigned:'',company:'',source:'',dom:'',from:'',to:'',miss:false},page:0,size:50,sort:'updated_on',dir:'desc',open:null,fac:null,sync:null,busy:false,tab:'conv'};
+const TPRI={1:'Low',5:'Medium',10:'High',20:'Urgent'};
+const csOK=()=>!!(CLOUD&&ME&&(ME.role==='admin'||ME.cs));
+navAllowed=(function(orig){return function(k){if(k==='cs')return csOK();return orig(k)}})(navAllowed);
+subsFor=(function(orig){return function(k,subs){const s=orig(k,subs);if(k==='cs'&&!(ME&&ME.role==='admin'))return s.filter(x=>x[0]!=='sync');return s}})(subsFor);
+refresh=(function(orig){return function(){if(CUR==='cs'){try{fSummary()}catch(e){}pCS();return}return orig()}})(refresh);
+cloudLoad=(function(orig){return async function(){const r=await orig.apply(this,arguments);try{if(ME){const {data,error}=await SB.from('users_access').select('cs_view').eq('email',ME.email).maybeSingle();ME.cs=!error&&!!(data&&data.cs_view)}}catch(e){ME&&(ME.cs=false)}try{buildNav()}catch(e){}return r}})(cloudLoad);
+
+/* ---------- helpers ---------- */
+const csCfKey=re=>{const ks=Object.keys((CS.fac&&CS.fac.cfkeys)||{});return ks.find(k=>re.test(k))||null};
+const csDomKey=()=>csCfKey(/domain/i);
+const csCaseKey=()=>csCfKey(/case_?(no|num)/i)||csCfKey(/case/i);
+const csLbl=k=>String(k).replace(/^cf_/,'').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+const csT=s=>{if(!s)return '';const d=new Date(String(s).replace(' ','T')+'Z');if(isNaN(d))return esc(s);return pad(d.getUTCDate())+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+'-'+String(d.getUTCFullYear()).slice(2)+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())};
+const csTZ=()=>((CS.sync&&CS.sync.settings&&CS.sync.settings.tz)||'Desk365 time');
+const stCls=s=>({open:'st-open',pending:'st-pend',resolved:'st-res',closed:'st-clo'})[String(s||'').toLowerCase()]||'';
+const stPill=s=>`<span class="tag tkst ${stCls(s)}">${esc(s?String(s)[0].toUpperCase()+String(s).slice(1):'—')}</span>`;
+async function csFacets(force){if(CS.fac&&!force)return CS.fac;const {data,error}=await SB.rpc('desk_facets');if(error)throw error;CS.fac=data||{};return CS.fac}
+async function csSyncRow(){const {data}=await SB.from('desk_sync').select('*').eq('id',1).maybeSingle();CS.sync=data||null;return CS.sync}
+function csQuery(count){const f=CS.f;let q=SB.from('desk_tickets').select('ticket_number,subject,contact_name,contact_email,company,status,priority,type,category,subcategory,assigned_to,created_on,updated_on,cf,source,conv_count',count?{count:'exact'}:undefined);
+  const dk=csDomKey(),ck=csCaseKey();
+  if(f.status.length)q=q.in('status',f.status);if(f.type)q=f.type==='(blank)'?q.is('type',null):q.eq('type',f.type);if(f.category)q=f.category==='(blank)'?q.is('category',null):q.eq('category',f.category);
+  if(f.assigned)q=q.eq('assigned_to',f.assigned);if(f.company)q=f.company==='(blank)'?q.is('company',null):q.eq('company',f.company);if(f.source)q=q.eq('source',f.source);
+  if(f.dom&&dk)q=f.dom==='(blank)'?q.is('cf->>'+dk,null):q.eq('cf->>'+dk,f.dom);
+  if(f.from)q=q.gte('created_on',f.from+' 00:00:00');if(f.to)q=q.lte('created_on',f.to+' 23:59:59');
+  if(f.miss){const parts=['type.is.null','category.is.null'];if(dk)parts.push('cf->>'+dk+'.is.null');if(ck)parts.push('cf->>'+ck+'.is.null');q=q.or(parts.join(','))}
+  const s=f.q.trim().replace(/[,()]/g,' ');if(s){const n=s.replace(/^#/,'');const ors=[`subject.ilike.%${s}%`,`contact_name.ilike.%${s}%`,`contact_email.ilike.%${s}%`,`company.ilike.%${s}%`];if(/^\d+$/.test(n))ors.push('ticket_number.eq.'+n);if(ck)ors.push(`cf->>${ck}.ilike.%${s}%`);q=q.or(ors.join(','))}
+  return q}
+
+/* ---------- page ---------- */
+async function pCS(){const pg=document.getElementById('pg');if(!csOK()){pg.innerHTML='<div class="card empty">You do not have access to tickets. Ask the admin to tick “Can see tickets” for your login.</div>';return}
+  if((SUB.cs||'tk')==='sync'&&ME.role==='admin')return csSyncPage(pg);
+  if(CS.open)return csTicket(pg,CS.open);
+  pg.innerHTML='<div class="card"><div class="small">Loading tickets…</div></div>';
+  try{await csFacets();await csSyncRow()}catch(e){pg.innerHTML=`<div class="card empty">Tickets are not set up yet (${esc(e.message||e)}). Run “Leixir QC - database additions v9.sql” in Supabase.</div>`;return}
+  csList(pg)}
+
+function csSyncLine(){const s=CS.sync;if(!s)return '';const st=s.stats||{};const run=s.running_since?'<b class="amb">Refreshing from Desk365…</b>':'';
+  return `${run} Last refresh ${s.last_ok?esc(fmtTS(s.last_ok)):'never'}${s.last_error?` · <span class="red" title="${esc(s.last_error)}">last attempt failed</span>`:''} · ${fmt(st.tickets||CS.fac&&CS.fac.total||0)} tickets stored`}
+function csList(pg){const F_=CS.f,fac=CS.fac||{};const opt=(arr,v,all='All')=>`<option value="">${all}</option>`+(arr||[]).map(([x,n])=>{const val=x===''?'(blank)':x;return `<option value="${esc(val)}" ${v===val?'selected':''}>${esc(x===''?'(blank)':x)} · ${fmt(n)}</option>`}).join('');
+  const dk=csDomKey();const stL=(fac.status||[]).filter(x=>x[0]);
+  pg.innerHTML=`<div class="card fbar tkbar">
+   <div class="f" style="flex:1 1 260px"><label>Search</label><input id="tkQ" type="search" placeholder="Ticket #, subject, contact, company, case #" value="${esc(F_.q)}"></div>
+   <div class="f"><label>Status</label><div class="seg">${stL.map(([s,n])=>`<button class="${F_.status.includes(s)?'on':''}" data-st="${esc(s)}" title="${fmt(n)} tickets">${esc(s[0].toUpperCase()+s.slice(1))}</button>`).join('')}</div></div>
+   <div class="f"><label>Type</label><select data-k="type">${opt(fac.type,F_.type)}</select></div>
+   <div class="f"><label>Category</label><select data-k="category">${opt(fac.category,F_.category)}</select></div>
+   ${dk?`<div class="f"><label>${esc(csLbl(dk))}</label><select data-k="dom">${opt((fac.cf||{})[dk],F_.dom)}</select></div>`:''}
+   <div class="f"><label>Assigned to</label><select data-k="assigned">${opt(fac.assigned_to,F_.assigned)}</select></div>
+   <div class="f"><label>Company</label><select data-k="company">${opt(fac.company,F_.company)}</select></div>
+   <div class="f"><label>Created from</label><input type="date" data-k="from" value="${esc(F_.from)}"></div><div class="f"><label>to</label><input type="date" data-k="to" value="${esc(F_.to)}"></div>
+   <div class="f"><label>&nbsp;</label><label class="chk"><input type="checkbox" id="tkMiss" ${F_.miss?'checked':''}> Missing fields only</label></div>
+   <div class="f"><label>&nbsp;</label><button class="btn" id="tkClr">Clear</button></div></div>
+   <div class="card"><div class="tkhead"><div><h3 style="margin:0">Tickets</h3><div class="small" id="tkSync">${csSyncLine()}</div></div>
+    <div class="tkact"><button class="btn pri" id="tkRef" title="Fetch new and changed tickets from Desk365 now">↻ Refresh from Desk365</button><button class="btn" id="tkCsv">⬇ CSV</button></div></div>
+    <div id="tkK" class="kpis tkk"></div><div id="tkL"><div class="small">Loading…</div></div><div id="tkP" class="tkpage"></div></div>`;
+  const deb=(fn,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
+  document.getElementById('tkQ').oninput=deb(e=>{CS.f.q=e.target.value;CS.page=0;csLoad()},350);
+  pg.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const s=b.dataset.st,a=CS.f.status;CS.f.status=a.includes(s)?a.filter(x=>x!==s):a.concat([s]);b.classList.toggle('on');CS.page=0;csLoad()});
+  pg.querySelectorAll('select[data-k],input[data-k]').forEach(el=>el.onchange=()=>{CS.f[el.dataset.k]=el.value;CS.page=0;csLoad()});
+  document.getElementById('tkMiss').onchange=e=>{CS.f.miss=e.target.checked;CS.page=0;csLoad()};
+  document.getElementById('tkClr').onclick=()=>{CS.f={q:'',status:[],type:'',category:'',assigned:'',company:'',source:'',dom:'',from:'',to:'',miss:false};CS.page=0;csList(pg)};
+  document.getElementById('tkRef').onclick=()=>csRefresh();document.getElementById('tkCsv').onclick=()=>csExport();
+  csLoad()}
+
+async function csLoad(){const el=document.getElementById('tkL');if(!el)return;const tok=CS.tok=(CS.tok||0)+1;
+  const fr=CS.page*CS.size;const {data,count,error}=await csQuery(true).order(CS.sort,{ascending:CS.dir==='asc',nullsFirst:false}).order('ticket_number',{ascending:false}).range(fr,fr+CS.size-1);
+  if(tok!==CS.tok)return;if(error){el.innerHTML=`<div class="small red">Could not load tickets: ${esc(error.message)}</div>`;return}
+  CS.count=count||0;CS.rows=data||[];
+  // KPIs for the current filter (counts by status / type via head requests)
+  csKpis();
+  const dk=csDomKey(),ck=csCaseKey();const th=(k,l,cls='')=>`<th class="${cls} sort" data-s="${k}">${l}${CS.sort===k?(CS.dir==='asc'?' ▲':' ▼'):''}</th>`;
+  el.innerHTML=CS.rows.length?`<div class="tbl tkt"><table><thead><tr>${th('ticket_number','#','n')}<th>Subject</th>${th('status','Status')}<th>Type</th><th>Category</th>${dk?`<th>${esc(csLbl(dk))}</th>`:''}<th>Assigned to</th>${th('created_on','Created')}${th('updated_on','Updated')}</tr></thead><tbody>${CS.rows.map(t=>{const miss=!t.type||!t.category||(dk&&!(t.cf||{})[dk])||(ck&&!(t.cf||{})[ck]);
+    return `<tr class="click" data-t="${t.ticket_number}"><td class="n">${t.ticket_number}</td><td class="tksub"><div class="s1">${esc(t.subject||'(no subject)')}</div><div class="s2">${esc(t.contact_name||t.contact_email||'')}${t.company?' · '+esc(t.company):''}${ck&&(t.cf||{})[ck]?' · '+esc(t.cf[ck]):''}${miss?' <span class="tag miss" title="Type, category, domain or case number is empty">missing fields</span>':''}</div></td><td>${stPill(t.status)}</td><td>${t.type?esc(t.type):'<span class="mut">—</span>'}</td><td>${t.category?esc(t.category):'<span class="mut">—</span>'}</td>${dk?`<td>${(t.cf||{})[dk]?esc(t.cf[dk]):'<span class="mut">—</span>'}</td>`:''}<td>${esc(t.assigned_to||'—')}</td><td class="n nw">${csT(t.created_on)}</td><td class="n nw">${csT(t.updated_on)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty small">No tickets match these filters.</div>';
+  el.querySelectorAll('tr[data-t]').forEach(r=>r.onclick=()=>{CS.open=+r.dataset.t;CS.tab='conv';pCS();window.scrollTo(0,0)});
+  el.querySelectorAll('th[data-s]').forEach(h=>h.onclick=()=>{const k=h.dataset.s;if(CS.sort===k)CS.dir=CS.dir==='asc'?'desc':'asc';else{CS.sort=k;CS.dir='desc'}csLoad()});
+  const pages=Math.max(1,Math.ceil(CS.count/CS.size));document.getElementById('tkP').innerHTML=`<span class="small">${fmt(CS.count)} tickets · page ${CS.page+1} of ${fmt(pages)}</span><span><button class="btn" ${CS.page?'':'disabled'} id="tkPrev">‹ Previous</button> <button class="btn" ${CS.page+1<pages?'':'disabled'} id="tkNext">Next ›</button></span>`;
+  document.getElementById('tkPrev').onclick=()=>{CS.page--;csLoad()};document.getElementById('tkNext').onclick=()=>{CS.page++;csLoad()}}
+async function csKpis(){const el=document.getElementById('tkK');if(!el)return;const tok=CS.tok;
+  const cnt=async fn=>{const {count}=await fn(csQuery(true)).limit(1);return count||0};
+  const dk=csDomKey(),ck=csCaseKey();
+  const [op,pe,cp,ms]=await Promise.all([cnt(q=>q.eq('status','open')),cnt(q=>q.eq('status','pending')),cnt(q=>q.eq('type','Complaint')),cnt(q=>{const p=['type.is.null','category.is.null'];if(dk)p.push('cf->>'+dk+'.is.null');if(ck)p.push('cf->>'+ck+'.is.null');return q.or(p.join(','))})]);
+  if(tok!==CS.tok)return;
+  el.innerHTML=KP('Tickets',fmt(CS.count),'<div class="s">in this view</div>')+KP('Open',fmt(op),'',CF,"csQuick('open')")+KP('Pending',fmt(pe),'',CY,"csQuick('pending')")+KP('Complaints',fmt(cp),'',CR,"csQuick('Complaint')")+KP('Missing fields',fmt(ms),'<div class="s">type, category, domain or case #</div>','#B07CC6',"csQuick('miss')")}
+function csQuick(k){if(k==='miss')CS.f.miss=true;else if(k==='Complaint')CS.f.type='Complaint';else CS.f.status=[k];CS.page=0;csList(document.getElementById('pg'))}
+
+async function csExport(){toast('Preparing CSV…','Tickets');const all=[];for(let fr=0;fr<100000;fr+=1000){const {data,error}=await csQuery(false).order(CS.sort,{ascending:CS.dir==='asc'}).range(fr,fr+999);if(error){toast(esc(error.message));return}all.push(...data);if(data.length<1000)break}
+  const keys=[...new Set(all.flatMap(t=>Object.keys(t.cf||{})))];
+  const head=['Ticket','Subject','Status','Priority','Type','Category','Sub-category','Assigned to','Contact','Contact email','Company','Source','Created','Updated','Messages',...keys.map(csLbl)];const rows=(all.map(t=>[t.ticket_number,t.subject,t.status,TPRI[t.priority]||t.priority,t.type,t.category,t.subcategory,t.assigned_to,t.contact_name,t.contact_email,t.company,t.source,t.created_on,t.updated_on,t.conv_count,...keys.map(k=>(t.cf||{})[k]??'')]));
+  csvDownload('Desk365 tickets.csv',head,rows)}
+
+/* ---------- refresh (manual) ---------- */
+async function csRefresh(force){if(CS.busy)return;CS.busy=true;const b=document.getElementById('tkRef')||document.getElementById('dsRef');if(b){b.disabled=true;b.textContent='Refreshing…'}
+  try{const {data,error}=await SB.functions.invoke('desk365',{body:{action:'sync',force:!!force}});if(error)throw error;
+    if(data&&data.skipped==='ran recently'){toast('Desk365 was refreshed less than a minute ago – showing the latest data.','Desk365');await csSyncRow();CS.busy=false;refresh();return}
+    if(data&&data.skipped)toast('A refresh is already running – it will finish shortly.','Desk365');
+    // wait for the background run to finish
+    for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,i<5?1500:3000));const s=await csSyncRow();const el=document.getElementById('tkSync');if(el)el.innerHTML=csSyncLine();if(!s||!s.running_since)break}
+    const s=CS.sync||{};const lr=(s.stats||{}).last_run||{};
+    if(s.last_error)toast('Desk365: '+esc(s.last_error),'Refresh');else toast(`${fmt(lr.tickets||0)} new or changed tickets, ${fmt(lr.threads||0)} conversations updated.`,'Desk365 refreshed');
+    await csFacets(true)}catch(e){toast('Refresh failed: '+esc(e.message||e),'Desk365')}
+  CS.busy=false;refresh()}
+
+/* ---------- ticket page (Desk365 style, view only) ---------- */
+async function csTicket(pg,n){pg.innerHTML='<div class="card"><div class="small">Loading ticket…</div></div>';
+  const load=async()=>{const [t,c,a]=await Promise.all([SB.from('desk_tickets').select('*').eq('ticket_number',n).maybeSingle(),SB.from('desk_conv').select('*').eq('ticket_number',n).order('created_on'),SB.from('desk_act').select('*').eq('ticket_number',n).order('seq')]);return {t:t.data,c:c.data||[],a:a.data||[],err:t.error||c.error||a.error}};
+  let d=await load();if(d.err){pg.innerHTML=`<div class="card red">${esc(d.err.message)}</div>`;return}if(!d.t){pg.innerHTML='<div class="card empty">Ticket not found. <button class="btn" onclick="CS.open=null;pCS()">‹ Back to tickets</button></div>';return}
+  const draw=(fetching)=>{const t=d.t,cf=t.cf||{},ex=t.extra||{},url=((CS.sync&&CS.sync.settings&&CS.sync.settings.open_url)||'').replace('{n}',t.ticket_number);
+    const msgs=[{who:t.contact_name||t.contact_email||'Contact',email:t.contact_email,at:t.created_on,kind:'contact',label:'Original message',body:t.description||'',att:ex.attachments||[]}].concat(d.c.map(m=>({who:m.creator_name||m.created_by,email:m.created_by,at:m.created_on,kind:m.type==='note'?(m.public_note?'pnote':'note'):m.type==='forward'?'fwd':(m.sender_type==='agent'?'agent':'contact'),label:m.type==='note'?(m.public_note?'Public note':'Private note'):m.type==='forward'?'Forwarded':(m.sender_type==='agent'?'Agent reply':'Customer reply'),body:m.body||'',to:m.to_address,cc:m.cc_address,att:m.attachments||[]})));
+    const att=a=>(a||[]).length?`<div class="tkatt">${a.map(x=>`<a href="${esc(x.u||'#')}" target="_blank" rel="noopener" title="Opens in Desk365 (needs a Desk365 login)">📎 ${esc(x.n||'file')}${x.s?` <span class="mut">${fmt(Math.round(x.s/1024))} KB</span>`:''}</a>`).join('')}</div>`:'';
+    const conv=msgs.map(m=>`<div class="tkmsg ${m.kind}"><div class="mh"><span class="av">${esc((m.who||'?').trim()[0]||'?').toUpperCase()}</span><div><b>${esc(m.who||'')}</b> <span class="tag k-${m.kind}">${m.label}</span><div class="small">${m.email&&m.email!==m.who?esc(m.email)+' · ':''}${csT(m.at)}${m.to?' · to '+esc(m.to):''}${m.cc?' · cc '+esc(m.cc):''}</div></div></div><div class="mb">${esc(m.body||'').replace(/\n/g,'<br>')||'<span class="mut">(no text)</span>'}</div>${att(m.att)}</div>`).join('');
+    const actTxt=x=>{const a=x.actions||{};const parts=[];if(a&&typeof a==='object')for(const [k,v] of Object.entries(a))parts.push(esc(k)+': '+esc(typeof v==='object'?JSON.stringify(v):String(v)));return parts.join(' · ')};
+    const acts=d.a.length?`<div class="tkacts">${d.a.map(x=>`<div class="ac"><span class="nw small">${csT(x.created_at)}</span><div><b>${esc((x.actor&&x.actor.name)||'System')}</b> · ${esc(String(x.activity_type||'').replace(/_/g,' '))}${x.entity?' – '+esc(x.entity):''}<div class="small">${actTxt(x)}</div></div></div>`).join('')}</div>`:`<div class="small">${String(t.created_on||'')<'2026-06-06'?'Desk365 keeps activity history only for tickets created after 6 Jun 2026.':'No activity fetched yet – use “Refresh this ticket”.'}</div>`;
+    const prop=(l,v)=>v===null||v===undefined||v===''?'':`<div class="pr"><span>${l}</span><b>${v}</b></div>`;
+    const sla=t.completed_within_sla===true?'<span class="tag ok">Met</span>':t.completed_within_sla===false?'<span class="tag bad">Missed</span>':'';
+    pg.innerHTML=`<div class="tkp"><div class="tktop"><button class="btn" id="tkBack">‹ Tickets</button><div class="tkttl"><div class="small">#${t.ticket_number} · ${esc(t.company||'')}</div><h2>${esc(t.subject||'(no subject)')}</h2></div>
+      <div class="tkact">${stPill(t.status)}<button class="btn" id="tkOne" ${fetching?'disabled':''}>${fetching?'Fetching from Desk365…':'↻ Refresh this ticket'}</button>${url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open in Desk365 ↗</a>`:''}</div></div>
+      <div class="tkgrid"><div class="tkmain"><div class="seg tktabs"><button class="${CS.tab==='conv'?'on':''}" data-tab="conv">Conversation · ${msgs.length}</button><button class="${CS.tab==='act'?'on':''}" data-tab="act">Activity · ${d.a.length}</button></div>
+        <div class="card">${CS.tab==='act'?acts:conv+(t.conv_synced_at?'':`<div class="small mut" style="margin-top:8px">${fetching?'Fetching the conversation from Desk365…':'Only the original message is stored so far.'}</div>`)}</div>
+        <div class="small mut">View only – replies and changes are made in Desk365. Times are as shown in Desk365 (${esc(csTZ())}). Last fetched ${t.synced_at?esc(fmtTS(t.synced_at)):'—'}.</div></div>
+      <div class="tkside card"><h3>Properties</h3>${prop('Status',stPill(t.status))}${prop('Priority',esc(TPRI[t.priority]||t.priority||''))}${prop('Type',esc(t.type||'—'))}${prop('Category',esc(t.category||'—'))}${prop('Sub-category',esc(t.subcategory||'—'))}${prop('Group',esc(t.grp||''))}${prop('Assigned to',esc(t.assigned_to||'—'))}${prop('Source',esc(t.source||''))}
+        <h3>Contact</h3>${prop('Name',esc(t.contact_name||''))}${prop('Email',esc(t.contact_email||''))}${prop('Company',esc(t.company||''))}
+        <h3>Time & SLA</h3>${prop('SLA',esc(t.sla||''))}${prop('Completed within SLA',sla)}${prop('Due by',csT(t.due_date))}${prop('Created',csT(t.created_on))}${prop('First assigned',csT(t.first_assigned_time))}${prop('First reply',csT(t.first_response_time)+(t.first_replied_min!=null?` <span class="mut">(${fmtDur?fmtDur(t.first_replied_min*60000):t.first_replied_min+' min'})</span>`:''))}${prop('Resolved',csT(t.resolved_on))}${prop('Closed',csT(t.closed_on))}${prop('Last updated',csT(t.updated_on))}
+        ${Object.keys(cf).length?'<h3>Custom fields</h3>'+Object.entries(cf).filter(([,v])=>v!==null&&v!=='').map(([k,v])=>prop(esc(csLbl(k)),esc(typeof v==='object'?JSON.stringify(v):String(v)))).join(''):''}</div></div></div>`;
+    document.getElementById('tkBack').onclick=()=>{CS.open=null;pCS()};
+    pg.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{CS.tab=b.dataset.tab;draw(false)});
+    document.getElementById('tkOne').onclick=()=>fetchOne()};
+  const fetchOne=async()=>{draw(true);const {data,error}=await SB.functions.invoke('desk365',{body:{action:'thread',ticket:n}});
+    if(error||(data&&data.error)){let m=(data&&data.error)||error.message;try{if(error&&error.context&&error.context.json){const j=await error.context.json();m=j.error||m}}catch(e){}toast('Could not fetch from Desk365: '+esc(m),'Ticket #'+n)}
+    if(CS.open!==n||CUR!=='cs')return;d=await load();draw(false)};
+  draw(false);
+  // first time a ticket is opened its thread is fetched once; after that only on “Refresh this ticket”
+  if(!d.t.conv_synced_at)fetchOne()}
+
+/* ---------- admin: refresh status, settings, CSV import, access ---------- */
+async function csSyncPage(pg){pg.innerHTML='<div class="card"><div class="small">Loading…</div></div>';let s;try{s=await csSyncRow()}catch(e){}
+  if(!s){pg.innerHTML='<div class="card empty">Run “Leixir QC - database additions v9.sql” in Supabase first.</div>';return}
+  const st=s.stats||{},lr=st.last_run||{},set=s.settings||{};
+  const {data:users}=await SB.from('users_access').select('email,role,active,cs_view').order('email');
+  pg.innerHTML=`<div class="kpis">${KP('Tickets stored',fmt(st.tickets||0),`<div class="s">newest update ${esc(st.newest||'—')}</div>`)}${KP('With conversation',fmt(st.threads||0),`<div class="s">${fmt(st.messages||0)} messages</div>`)}${KP('Activities',fmt(st.activities||0))}${KP('Last refresh',s.last_ok?esc(fmtTS(s.last_ok)):'never',s.last_error?`<div class="s red">${esc(s.last_error)}</div>`:`<div class="s">${fmt(lr.tickets||0)} tickets · ${fmt(lr.calls||0)} API calls</div>`,s.last_error?CR:CG)}${KP('API calls today',fmt(s.calls_day===new Date().toISOString().slice(0,10)?s.calls:0))}</div>
+  <div class="grid2"><div class="card"><h3>Refresh from Desk365</h3><div class="sub">Read only – nothing is ever written to Desk365. There is no schedule: data is fetched only when someone clicks Refresh (here or on Tickets) or opens a ticket for the first time. Each click fetches tickets changed since the last refresh (up to 4,000) and the conversations of recently changed tickets; click again to continue a large catch-up.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn pri" id="dsRef">↻ Refresh now</button><button class="btn" id="dsTest">Test connection</button></div><div id="dsTestR" class="small"></div>
+    <div class="small">Next refresh starts from: <b>${esc(s.cursor||set.start||'—')}</b></div></div>
+   <div class="card"><h3>Settings</h3><div class="fgrid">
+    <label>Start date for the first refresh<input type="date" id="dsStart" value="${esc(String(set.start||'').slice(0,10))}"></label>
+    <label>Fetch conversations for tickets changed in the last (days)<input type="number" min="0" max="365" id="dsDays" value="${esc(set.thread_days??30)}"></label>
+    <label>Conversations fetched per refresh<input type="number" min="0" max="200" id="dsPer" value="${esc(set.per_run_threads??40)}"></label>
+    <label>Desk365 time zone (as shown on tickets)<input id="dsTz" value="${esc(set.tz||'UTC')}" placeholder="e.g. EST or IST"></label>
+    <label>“Open in Desk365” link ({n} = ticket number)<input id="dsUrl" value="${esc(set.open_url||'')}" placeholder="https://easydentsupport.desk365.io/…{n}"></label></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="dsSave">Save settings</button><button class="btn" id="dsRestart" title="Fetch everything again from the start date">Re-fetch from start date</button></div></div></div>
+  <div class="grid2"><div class="card"><h3>Import a Desk365 export (CSV)</h3><div class="sub">Loads ticket history from the “All tickets – created time” export in one go, without using API calls. Conversations are not in the export; they are fetched when a ticket is opened. Tickets already refreshed from Desk365 are never overwritten by an older export.</div>
+    <label class="btn" style="margin-top:10px">⬆ Choose CSV export<input type="file" accept=".csv" hidden id="dsCsv"></label><div id="dsCsvR" class="small" style="margin-top:8px"></div></div>
+   <div class="card"><h3>Who can see tickets</h3><div class="sub">Admins always can. Tick the logins that may see the Customer service pages (view only).</div>
+    <div class="tbl" style="max-height:420px"><table><thead><tr><th>Login</th><th>Role</th><th class="n">Can see tickets</th></tr></thead><tbody>${(users||[]).map(u=>`<tr><td>${esc(u.email)}${u.active?'':' <span class="mut">(inactive)</span>'}</td><td>${esc(roleName?roleName(u):u.role)}</td><td class="n">${u.role==='admin'?'<span class="mut">always</span>':`<input type="checkbox" data-cs="${esc(u.email)}" ${u.cs_view?'checked':''}>`}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+  document.getElementById('dsRef').onclick=()=>csRefresh(true);
+  document.getElementById('dsTest').onclick=async()=>{const r=document.getElementById('dsTestR');r.textContent='Testing…';const {data,error}=await SB.functions.invoke('desk365',{body:{action:'test'}});let m=(data&&data.error)||(error&&error.message);try{if(error&&error.context&&error.context.json){const j=await error.context.json();m=j.error||m}}catch(e){}
+    r.innerHTML=m?`<span class="red">${esc(m)}</span>`:`<span class="green">Connected.</span> Desk365 reports ${fmt(data.total||0)} tickets. Latest: #${esc(data.sample.ticket_number)} updated ${esc(data.sample.updated_on)} (compare with Desk365 to confirm the time zone).`};
+  const save=async(reset)=>{const v={start:(document.getElementById('dsStart').value||'2026-01-01')+' 00:00:00',thread_days:+document.getElementById('dsDays').value||0,per_run_threads:+document.getElementById('dsPer').value||0,tz:document.getElementById('dsTz').value.trim()||'UTC',open_url:document.getElementById('dsUrl').value.trim()};
+    if(v.open_url&&!/^https:\/\//.test(v.open_url)){toast('The Desk365 link must start with https://');return}
+    if(reset&&!confirm('Fetch everything again from '+v.start.slice(0,10)+'? This uses more API calls and may need several Refresh clicks.'))return;
+    const {error}=await SB.rpc('desk_settings',{p:v,p_reset_cursor:reset?v.start:null});if(error){toast(esc(error.message));return}toast(reset?'Next refresh starts from '+v.start.slice(0,10)+'.':'Settings saved.','Desk365');csSyncPage(pg)};
+  document.getElementById('dsSave').onclick=()=>save(false);document.getElementById('dsRestart').onclick=()=>save(true);
+  document.getElementById('dsCsv').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)csImport(f)};
+  pg.querySelectorAll('[data-cs]').forEach(c=>c.onchange=async()=>{const {error}=await SB.from('users_access').update({cs_view:c.checked}).eq('email',c.dataset.cs);if(error){toast(esc(error.message));c.checked=!c.checked}else toast((c.checked?'Can now see':'Can no longer see')+' tickets: '+esc(c.dataset.cs),'Customer service')})}
+
+/* CSV export → API-shaped rows */
+function csDate(v){if(v===null||v===undefined||v==='')return null;if(v instanceof Date)return v.toISOString().slice(0,19).replace('T',' ');const s=String(v).trim();
+  let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AP]M)?$/i);if(m){let [,mo,d,y,h,mi,se,ap]=m;y=y.length===2?'20'+y:y;h=+h;if(ap){ap=ap.toUpperCase();if(ap==='PM'&&h<12)h+=12;if(ap==='AM'&&h===12)h=0}return `${y}-${pad(+mo)}-${pad(+d)} ${pad(h)}:${mi}:${se||'00'}`}
+  m=s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);if(m)return `${m[1]}-${m[2]}-${m[3]} ${m[4]}:${m[5]}:${m[6]||'00'}`;return null}
+const CSV_STD={'Ticket Number':'ticket_number','Subject':'subject','Status':'status','Priority':'priority','Source':'source','Type':'type','Category':'category','SubCategory':'subcategory','Assign To':'assigned_to','Group':'group','Created Time':'created_on','Resolved Time':'resolved_on','Closed Time':'closed_on','Due By':'due_date','Updated Time':'updated_on','First Replied Time':'first_response_time','First Assigned Time':'first_assigned_time','Completed Within SLA':'completed_within_sla','First Replied Duration (mins)':'first_replied_duration','Resolved Duration (mins)':'resolved_duration','Number Of Conversations':'conversation_count','Contact Name':'contact_name','Contact Email':'contact_email','Company Name':'company_name','SLA':'sla','Description':'description'};
+const CSV_EXTRA={'Ticket Merged To':'merged_to','Resolved By':'resolved_by','Closed By':'closed_by','Updated By':'updated_by','First Assigned Duration (mins)':'first_assigned_duration','Closed Duration (mins)':'closed_duration','First Reply Within SLA':'first_reply_within_sla'};
+const CSV_SKIP=new Set(['Billable Time(mins)','Total Time(mins)','Closed By Type','Updated By Type','Work Phone','Mobile Phone','Company Domains']);
+function csMapCsv(r){const o={custom_fields:{},extra:{}};for(const [k,v0] of Object.entries(r)){const v=typeof v0==='string'?v0.trim():v0;if(v===''||v===null||v===undefined||CSV_SKIP.has(k))continue;
+    if(CSV_STD[k]){const f=CSV_STD[k];o[f]=/_on$|_time$|due_date/.test(f)?csDate(v):v}else if(CSV_EXTRA[k])o.extra[CSV_EXTRA[k]]=v;else o.custom_fields['cf_'+k.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')]=v}
+  o.ticket_number=+o.ticket_number;if(o.status)o.status=String(o.status).toLowerCase();if(o.priority)o.priority={low:1,medium:5,high:10,urgent:20}[String(o.priority).toLowerCase()]||null;
+  if(o.description){o.description_text=String(o.description).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/[ \t]+/g,' ').replace(/\s*\n\s*/g,'\n').trim().slice(0,20000);delete o.description}
+  if(o.completed_within_sla!==undefined)o.completed_within_sla=/^y/i.test(o.completed_within_sla)?true:/^n/i.test(o.completed_within_sla)?false:null;
+  return o}
+async function csImport(file){const r=document.getElementById('dsCsvR');r.textContent='Reading '+file.name+'…';
+  try{const rows=csvParse(await file.text());
+    if(!rows.length||!('Ticket Number' in rows[0]))throw new Error('This does not look like a Desk365 ticket export (no “Ticket Number” column).');
+    const list=rows.map(csMapCsv).filter(x=>x.ticket_number>0);let done=0,saved=0;
+    for(let i=0;i<list.length;i+=300){const {data,error}=await SB.rpc('desk_import_csv',{p:list.slice(i,i+300)});if(error)throw error;saved+=data||0;done=Math.min(list.length,i+300);r.textContent=`Importing… ${fmt(done)} of ${fmt(list.length)}`}
+    const {data:cur}=await SB.rpc('desk_csv_done');r.innerHTML=`<span class="green">Imported ${fmt(saved)} of ${fmt(list.length)} tickets.</span> ${list.length-saved?fmt(list.length-saved)+' were skipped because Desk365 already gave a newer version. ':''}The next Refresh starts from ${esc(cur||'—')}.`;
+    await csFacets(true)}catch(e){r.innerHTML=`<span class="red">${esc(e.message||e)}</span>`}}
+
+/* fast CSV parser (quoted fields, embedded commas/new lines, "" escapes) → array of objects keyed by the header row */
+function csvParse(txt){if(txt.charCodeAt(0)===0xFEFF)txt=txt.slice(1);const rows=[];let row=[],f='',q=false,i=0;const n=txt.length;
+  while(i<n){const c=txt[i];if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i+=2;continue}q=false;i++;continue}const j=txt.indexOf('"',i);if(j<0){f+=txt.slice(i);i=n}else{f+=txt.slice(i,j);i=j}continue}
+    if(c==='"'){q=true;i++;continue}if(c===','){row.push(f);f='';i++;continue}if(c==='\r'){i++;continue}if(c==='\n'){row.push(f);rows.push(row);row=[];f='';i++;continue}
+    let j=i;while(j<n){const d=txt[j];if(d===','||d==='\n'||d==='\r'||d==='"')break;j++}f+=txt.slice(i,j);i=j}
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  const H=rows.shift()||[];const seen={};const keys=H.map(h=>{h=h.trim();if(seen[h]!==undefined){seen[h]++;return h+'.'+seen[h]}seen[h]=0;return h});
+  return rows.filter(r=>r.length>1||r[0]).map(r=>{const o={};keys.forEach((k,x)=>o[k]=r[x]===undefined?'':r[x]);return o})}
+
+
+/* =====================================================================
+   v10 – Customer service SLA: editable rules (defaults = SOP LRPL/EDD/SOP/01 §6.3–6.4),
+   calendars (24×7 or working hours), escalation matrix, SLA report
+   ===================================================================== */
+{const n=NAV.find(x=>x[0]==='cs');if(n){n[2].splice(1,0,['sla','SLA']);n[2].splice(n[2].length,0,['slarules','SLA rules'])}}
+subsFor=(function(orig){return function(k,subs){const s=orig(k,subs);if(k==='cs'&&!(ME&&ME.role==='admin'))return s.filter(x=>x[0]!=='slarules');return s}})(subsFor);
+const SLA_EVENTS={created:'Ticket created',first_assigned:'First assigned',first_reply:'First agent reply',first_internal:'First internal coordination (private note / forward / reassignment)',resolved:'Resolved (or closed)',closed:'Closed'};
+const SLA_DEF=()=>({
+  calendars:{c24:{name:'24×7 (calendar hours)',days:[0,1,2,3,4,5,6],start:'00:00',end:'00:00',holidays:''},
+             edd:{name:'EDD night shift (Mon–Fri 19:01–07:59)',days:[1,2,3,4,5],start:'19:01',end:'07:59',holidays:''}},
+  rules:[
+   {id:'ack',name:'Acknowledgement',on:true,when:{},start:'created',stop:'first_reply',hours:4,nextDay:false,cal:'c24',warn:1,missing:'exclude',note:'SOP 6.4a – within 4 hours after receiving'},
+   {id:'coord',name:'Internal coordination',on:true,when:{},start:'created',stop:'first_internal',hours:0,nextDay:true,cal:'c24',warn:2,missing:'exclude',note:'SOP 6.4b – same working day (agreed: within the next working day)'},
+   {id:'res_s',name:'Resolution – Support',on:true,when:{type:['Support']},start:'created',stop:'resolved',hours:24,nextDay:false,cal:'c24',warn:4,missing:'exclude',note:'SOP 6.4c – 4 to 48 hours by complexity'},
+   {id:'res_c',name:'Resolution – Complaint',on:true,when:{type:['Complaint']},start:'created',stop:'resolved',hours:48,nextDay:false,cal:'c24',warn:6,missing:'exclude',note:'SOP 6.4c'},
+   {id:'res_f',name:'Resolution – Feedback',on:true,when:{type:['Feedback']},start:'created',stop:'resolved',hours:48,nextDay:false,cal:'c24',warn:6,missing:'exclude',note:'SOP 6.4c'}],
+  esc:{on:true,cal:'c24',when:{type:['Complaint']},levels:[{name:'EasyDent Direct',hours:4},{name:'Danish Parvez – Manager EasyDent Direct',hours:8},{name:'Arun Kumar – EVP HR & Business Transformation',hours:24},{name:'Harmeet Bindra – Founder & Executive Chairman',hours:0}],note:'SOP 6.3 escalation matrix'}
+});
+let SLA=null,SLAV={from:'',to:'',preset:'30',rule:'',f:{type:'',category:'',dom:'',assigned:'',company:''},data:null,key:''};
+async function slaCfg(force){if(SLA&&!force)return SLA;try{const {data}=await SB.from('app_config').select('value').eq('key','cs_sla').maybeSingle();SLA=data&&data.value&&data.value.rules?data.value:SLA_DEF()}catch(e){SLA=SLA_DEF()}return SLA}
+async function slaSave(v){const {error}=await SB.from('app_config').upsert({key:'cs_sla',value:v,updated_by:ME.email,updated_at:new Date()});if(error){toast(esc(error.message));return false}SLA=v;SLAV.data=null;return true}
+
+/* ---------- time on the Desk365 wall clock ---------- */
+const TZOFF={UTC:0,GMT:0,IST:330,EST:-300,EDT:-240,CST:-360,CDT:-300,MST:-420,MDT:-360,PST:-480,PDT:-420,BST:60,CET:60};
+const wallNow=()=>{const tz=String((CS.sync&&CS.sync.settings&&CS.sync.settings.tz)||'UTC').toUpperCase().trim();const m=tz.match(/^(?:UTC|GMT)?\s*([+-])(\d{1,2})(?::?(\d{2}))?$/);const off=m?(m[1]==='-'?-1:1)*((+m[2])*60+(+(m[3]||0))):(TZOFF[tz]??0);return Date.now()+off*60000};
+const wms=s=>{if(!s)return null;const t=Date.parse(String(s).replace(' ','T')+'Z');return isNaN(t)?null:t};
+const hm2m=s=>{const m=String(s||'0:0').match(/^(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):0};
+const dayKey=ms=>new Date(ms).toISOString().slice(0,10);
+/* working windows [a,b) in ms for a calendar around a moment; overnight shifts belong to the day they start */
+function calWins(cal,fromMs,days,noMerge){const out=[];const s=hm2m(cal.start),e=hm2m(cal.end),hol=new Set(String(cal.holidays||'').split(/[\s,;]+/).filter(Boolean));const allDay=s===e;
+  const d0=Math.floor(fromMs/864e5)*864e5-864e5;for(let i=0;i<days+2;i++){const d=d0+i*864e5,dow=new Date(d).getUTCDay();if(!(cal.days||[]).includes(dow)||hol.has(dayKey(d)))continue;
+    if(allDay)out.push([d,d+864e5]);else if(e>s)out.push([d+s*6e4,d+e*6e4]);else out.push([d+s*6e4,d+864e5+e*6e4])}
+  // merge touching windows (e.g. 24×7)
+  out.sort((a,b)=>a[0]-b[0]);if(noMerge)return out;const m=[];for(const w of out){const l=m[m.length-1];if(l&&w[0]<=l[1])l[1]=Math.max(l[1],w[1]);else m.push(w.slice())}return m}
+const is247=cal=>(cal.days||[]).length===7&&hm2m(cal.start)===hm2m(cal.end)&&!String(cal.holidays||'').trim();
+function addWork(cal,a,mins){if(is247(cal))return a+mins*6e4;let left=mins*6e4;for(let span=0;span<400;span+=30){const ws=calWins(cal,a+span*864e5,31);for(const [x,y] of ws){if(y<=a)continue;const st=Math.max(x,a);const can=y-st;if(can>=left)return st+left;left-=can}a=Math.max(a,a+30*864e5)}return null}
+function workBetween(cal,a,b){if(b<=a)return 0;if(is247(cal))return b-a;let t=0;const days=Math.ceil((b-a)/864e5)+2;for(const [x,y] of calWins(cal,a,Math.min(days,800))){const s=Math.max(x,a),e=Math.min(y,b);if(e>s)t+=e-s}return t}
+/* end of the next working day after a (working day = a day with a working window that starts on it) */
+function nextDayEnd(cal,a){const ws=calWins(cal,a,40,true);const today=Math.floor(a/864e5)*864e5;const later=ws.filter(w=>w[0]>=today+864e5);const first=later[0];if(!first)return null;const startDay=Math.floor(first[0]/864e5)*864e5;
+  const same=later.filter(w=>Math.floor(w[0]/864e5)*864e5===startDay);return Math.max(...same.map(w=>w[1]))}
+
+/* ---------- evaluation ---------- */
+const slaDK=()=>csDomKey&&csDomKey();
+function slaMatch(t,w){w=w||{};const dk=slaDK();const has=(k,v)=>!w[k]||!w[k].length||w[k].includes(v==null||v===''?'(blank)':v);
+  return has('type',t.type)&&has('category',t.category)&&has('company',t.company)&&has('assigned',t.assigned_to)&&has('priority',TPRI[t.priority]||String(t.priority||''))&&has('dom',dk?(t.cf||{})[dk]:null)}
+function slaEv(t,ev,E){switch(ev){case 'created':return wms(t.created_on);case 'first_assigned':return wms(t.first_assigned_time);
+  case 'first_reply':{const a=wms(t.first_response_time),b=E?wms(E.first_agent_reply):null;return a!=null&&b!=null?Math.min(a,b):(a??b)}
+  case 'first_internal':return E?wms(E.first_internal):null;case 'resolved':return wms(t.resolved_on)??wms(t.closed_on);case 'closed':return wms(t.closed_on);}return null}
+const isDone=t=>['resolved','closed'].includes(String(t.status||'').toLowerCase());
+function slaEval(r,t,E,now){const cal=SLA.calendars[r.cal]||SLA.calendars.c24||Object.values(SLA.calendars)[0];const s=slaEv(t,r.start,E);if(s==null)return null;
+  const due=r.nextDay?nextDayEnd(cal,s):addWork(cal,s,(+r.hours||0)*60);const stop=slaEv(t,r.stop,E);
+  const needThread=r.stop==='first_internal'||r.start==='first_internal';const measurable=!needThread||!!E;
+  let st;if(stop!=null)st=due!=null&&stop<=due?'met':'breached';
+  else if(!measurable)st='nm';
+  else if(isDone(t)&&r.stop!=='closed')st=r.missing==='breach'?'breached':'nolog';
+  else if(due!=null&&now>due)st='overdue';else st=(due!=null&&due-now<=(+r.warn||0)*36e5)?'soon':'ontrack';
+  const took=stop!=null?workBetween(cal,s,stop):null;return {st,s,due,stop,took,left:due!=null&&stop==null?due-now:null}}
+const SLAST={met:['Met','ok'],breached:['Breached','bad'],overdue:['Open – overdue','bad'],soon:['Due soon','miss'],ontrack:['Open – on track',''],nolog:['Not logged','miss'],nm:['Not measurable','']};
+function slaEsc(t,now){const e=SLA.esc;if(!e||!e.on||isDone(t)||!slaMatch(t,e.when))return null;const cal=SLA.calendars[e.cal]||SLA.calendars.c24;const s=wms(t.created_on);if(s==null)return null;
+  const age=workBetween(cal,s,now);let acc=0;for(let i=0;i<e.levels.length;i++){const h=+e.levels[i].hours||0;if(!h||age<=(acc+h)*36e5)return {level:i,name:e.levels[i].name,age};acc+=h}return {level:e.levels.length-1,name:e.levels[e.levels.length-1].name,age}}
+
+/* ---------- data ---------- */
+const slaRange=()=>{const now=new Date(wallNow());const iso=d=>d.toISOString().slice(0,10);let to=SLAV.to||iso(now),from=SLAV.from;if(SLAV.preset&&SLAV.preset!=='custom'){const p=SLAV.preset;to=iso(now);if(p==='mtd')from=to.slice(0,8)+'01';else if(p==='ytd')from=to.slice(0,4)+'-01-01';else{const d=new Date(now);d.setUTCDate(d.getUTCDate()-(+p)+1);from=iso(d)}}return {from,to}};
+async function slaLoad(){const {from,to}=slaRange();const key=from+'|'+to+'|'+(CS.sync&&CS.sync.last_ok||'');if(SLAV.data&&SLAV.key===key)return SLAV.data;
+  const box=document.getElementById('slaBody');const say=m=>{if(box)box.innerHTML=`<div class="card small">${m}</div>`};const T=[];
+  for(let fr=0;fr<200000;fr+=1000){say(`Loading tickets… ${fmt(T.length)}`);const {data,error}=await SB.from('desk_tickets').select('ticket_number,subject,status,priority,type,category,assigned_to,company,cf,created_on,first_assigned_time,first_response_time,resolved_on,closed_on,contact_name').gte('created_on',from+' 00:00:00').lte('created_on',to+' 23:59:59').order('created_on').range(fr,fr+999);if(error)throw error;T.push(...data);if(data.length<1000)break}
+  say('Loading conversation events…');const E=new Map();try{const {data,error}=await SB.rpc('desk_events',{p_from:from+' 00:00:00',p_to:to+' 23:59:59'});if(error)throw error;(data||[]).forEach(x=>E.set(+x.ticket_number,x))}catch(e){SLAV.evErr=e.message}
+  SLAV.data={T,E,from,to};SLAV.key=key;return SLAV.data}
+
+/* ---------- report page ---------- */
+refresh=(function(orig){return function(){if(CUR==='cs'&&(SUB.cs==='sla'||SUB.cs==='slarules')&&!CS.open){try{fSummary()}catch(e){}SUB.cs==='sla'?pSLA():pSLARules();return}return orig()}})(refresh);
+async function pSLA(){const pg=document.getElementById('pg');if(!csOK()){pg.innerHTML='<div class="card empty">You do not have access to tickets.</div>';return}
+  pg.innerHTML='<div class="card small">Loading…</div>';try{await Promise.all([slaCfg(true),csFacets(),csSyncRow()])}catch(e){pg.innerHTML=`<div class="card empty">${esc(e.message||e)}</div>`;return}
+  const fac=CS.fac||{},dk=slaDK();const R=SLA.rules.filter(r=>r.on);if(!SLAV.rule||!R.some(r=>r.id===SLAV.rule))SLAV.rule=(R[0]||{}).id||'';
+  const opt=(arr,v)=>`<option value="">All</option>`+(arr||[]).map(([x,n])=>{const val=x===''?'(blank)':x;return `<option value="${esc(val)}" ${v===val?'selected':''}>${esc(x===''?'(blank)':x)} · ${fmt(n)}</option>`}).join('');
+  const {from,to}=slaRange();
+  pg.innerHTML=`<div class="card fbar tkbar"><div class="f"><label>Created</label><select id="slP">${[['1','Today'],['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days'],['mtd','This month'],['ytd','This year'],['custom','Custom']].map(([k,l])=>`<option value="${k}" ${SLAV.preset===k?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="f"><label>From</label><input type="date" id="slF" value="${from}"></div><div class="f"><label>To</label><input type="date" id="slT" value="${to}"></div>
+    <div class="f"><label>Type</label><select data-sk="type">${opt(fac.type,SLAV.f.type)}</select></div><div class="f"><label>Category</label><select data-sk="category">${opt(fac.category,SLAV.f.category)}</select></div>
+    ${dk?`<div class="f"><label>${esc(csLbl(dk))}</label><select data-sk="dom">${opt((fac.cf||{})[dk],SLAV.f.dom)}</select></div>`:''}<div class="f"><label>Assigned to</label><select data-sk="assigned">${opt(fac.assigned_to,SLAV.f.assigned)}</select></div><div class="f"><label>Company</label><select data-sk="company">${opt(fac.company,SLAV.f.company)}</select></div></div>
+   <div id="slaBody"></div>`;
+  document.getElementById('slP').onchange=e=>{SLAV.preset=e.target.value;if(SLAV.preset!=='custom'){SLAV.from='';SLAV.to=''}pSLA()};
+  ['slF','slT'].forEach(id=>document.getElementById(id).onchange=()=>{SLAV.preset='custom';SLAV.from=document.getElementById('slF').value;SLAV.to=document.getElementById('slT').value;pSLA()});
+  pg.querySelectorAll('[data-sk]').forEach(s=>s.onchange=()=>{SLAV.f[s.dataset.sk]=s.value;slaDraw()});
+  try{await slaLoad()}catch(e){document.getElementById('slaBody').innerHTML=`<div class="card red">${esc(e.message||e)}</div>`;return}slaDraw()}
+function slaRows(){const {T,E}=SLAV.data,f=SLAV.f,dk=slaDK(),now=wallNow();const pass=t=>(!f.type||(t.type||'(blank)')===f.type)&&(!f.category||(t.category||'(blank)')===f.category)&&(!f.assigned||(t.assigned_to||'(blank)')===f.assigned)&&(!f.company||(t.company||'(blank)')===f.company)&&(!f.dom||!dk||(((t.cf||{})[dk])||'(blank)')===f.dom);
+  return {now,list:T.filter(pass),E}}
+function slaDraw(){const box=document.getElementById('slaBody');if(!box||!SLAV.data)return;const {now,list,E}=slaRows();const dk=slaDK();const R=SLA.rules.filter(r=>r.on);
+  const res=R.map(r=>{const rows=[];list.forEach(t=>{if(!slaMatch(t,r.when))return;const v=slaEval(r,t,E.get(+t.ticket_number),now);if(v)rows.push({t,v})});const c=k=>rows.filter(x=>x.v.st===k).length;const met=c('met'),br=c('breached');return {r,rows,met,br,ov:c('overdue'),soon:c('soon'),on:c('ontrack'),nolog:c('nolog'),nm:c('nm'),pct:met+br?met/(met+br)*100:null}});
+  SLAV.res=res;const sel=res.find(x=>x.r.id===SLAV.rule)||res[0];
+  const esc_=list.map(t=>({t,e:slaEsc(t,now)})).filter(x=>x.e);const lv=(SLA.esc&&SLA.esc.levels)||[];
+  const cal=r=>(SLA.calendars[r.cal]||{}).name||r.cal;const tgt=r=>r.nextDay?'by end of next working day':`${r.hours} h`;
+  box.innerHTML=`<div class="small" style="margin:-4px 0 10px">${fmt(list.length)} tickets created ${esc(SLAV.data.from)} → ${esc(SLAV.data.to)} · status as of the last Desk365 refresh (${CS.sync&&CS.sync.last_ok?esc(fmtTS(CS.sync.last_ok)):'never'}) · times in ${esc(csTZ())}${SLAV.evErr?` · <span class="red">conversation events unavailable: ${esc(SLAV.evErr)}</span>`:''}</div>
+   <div class="slagrid">${res.map(x=>`<div class="card slac ${x.r.id===(sel&&sel.r.id)?'on':''}" data-rule="${esc(x.r.id)}"><div class="h"><b>${esc(x.r.name)}</b><span class="small">${esc(SLA_EVENTS[x.r.start]||x.r.start)} → ${esc(SLA_EVENTS[x.r.stop]||x.r.stop)} · ${tgt(x.r)} · ${esc(cal(x.r))}</span></div>
+     <div class="v ${x.pct==null?'':x.pct>=95?'green':x.pct>=85?'amb':'red'}">${x.pct==null?'–':fmt(x.pct,1)+'%'}</div><div class="slab"><span class="tag ok" data-rs="${esc(x.r.id)}|met">Met ${fmt(x.met)}</span> <span class="tag bad" data-rs="${esc(x.r.id)}|breached">Breached ${fmt(x.br)}</span></div>
+     <div class="slab">${[['overdue',x.ov],['soon',x.soon],['ontrack',x.on],['nolog',x.nolog],['nm',x.nm]].filter(([,n])=>n).map(([k,n])=>`<span class="tag ${SLAST[k][1]}" data-rs="${esc(x.r.id)}|${k}">${SLAST[k][0]} ${fmt(n)}</span>`).join(' ')}</div></div>`).join('')||'<div class="card">No SLA rules are switched on.</div>'}</div>
+   ${sel?`<div class="grid2"><div class="card"><h3>${esc(sel.r.name)} – who is not completing within SLA</h3><div class="sub">By the agent the ticket is assigned to. Met % = met ÷ (met + breached). Click a row for its tickets.</div><div id="slaA"></div></div>
+     <div class="card"><h3>${esc(sel.r.name)} – week by week</h3><div class="ch" style="height:260px"><canvas id="slaW"></canvas></div></div></div>
+    <div class="grid2"><div class="card"><h3>${esc(sel.r.name)} – by category</h3><div id="slaC"></div></div><div class="card"><h3>${esc(sel.r.name)} – by ${dk?esc(csLbl(dk)):'company'}</h3><div id="slaD"></div></div></div>`:''}
+   ${SLA.esc&&SLA.esc.on?`<div class="card"><h3>Escalation matrix – open tickets</h3><div class="sub">${esc(SLA.esc.note||'')}: open ${esc(((SLA.esc.when||{}).type||[]).join(', ')||'tickets')} by the level they have reached (${lv.map((l,i)=>esc(l.name.split(' – ')[0])+(l.hours?' '+l.hours+' h':'')).join(' → ')}).</div>
+     <div class="kpis">${lv.map((l,i)=>KP('Level '+i,fmt(esc_.filter(x=>x.e.level===i).length),`<div class="s">${esc(l.name)}</div>`,i===0?CG:i===1?CY:CR,`slaEscList(${i})`)).join('')}</div></div>`:''}
+   <div class="card"><h3>Open tickets – time left</h3><div class="sub">Open tickets with at least one running SLA, most overdue first.</div><div id="slaO"></div></div>`;
+  box.querySelectorAll('[data-rule]').forEach(c=>c.onclick=e=>{if(e.target.dataset.rs)return;SLAV.rule=c.dataset.rule;slaDraw()});
+  box.querySelectorAll('[data-rs]').forEach(s=>s.onclick=()=>{const [id,k]=s.dataset.rs.split('|');const x=res.find(y=>y.r.id===id);slaList(`${x.r.name} – ${SLAST[k][0]}`,x.rows.filter(y=>y.v.st===k),x.r)});
+  if(sel){const grp=(fn,el,lbl)=>{const M=new Map();sel.rows.forEach(x=>{const k=fn(x.t)||'(blank)';let o=M.get(k);if(!o){o={k,met:0,br:0,ov:0,rows:[]};M.set(k,o)}o.rows.push(x);if(x.v.st==='met')o.met++;if(x.v.st==='breached')o.br++;if(x.v.st==='overdue')o.ov++});
+      const L=[...M.values()].map(o=>({...o,pct:o.met+o.br?o.met/(o.met+o.br)*100:null,n:o.rows.length})).sort((a,b)=>(b.br+b.ov)-(a.br+a.ov));
+      document.getElementById(el).innerHTML=table([{h:lbl,k:'k'},{h:'Tickets',k:'n',n:1},{h:'Met',k:'met',n:1},{h:'Breached',k:'br',n:1},{h:'Open overdue',k:'ov',n:1},{h:'Met %',k:'pct',n:1,f:v=>v==null?'–':fmt(v,1)+'%'}],L,r=>slaList(`${sel.r.name} – ${r.k}`,r.rows.filter(x=>['breached','overdue'].includes(x.v.st)).concat(r.rows.filter(x=>!['breached','overdue'].includes(x.v.st))),sel.r),{limit:25,total:{k:'Total',n:sel.rows.length,met:sel.met,br:sel.br,ov:sel.ov,pct:sel.pct}})};
+    grp(t=>t.assigned_to,'slaA','Assigned to');grp(t=>t.category,'slaC','Category');grp(t=>dk?(t.cf||{})[dk]:t.company,'slaD',dk?csLbl(dk):'Company');
+    const W=new Map();sel.rows.forEach(x=>{if(!['met','breached'].includes(x.v.st))return;const d=new Date(x.v.s);const k=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-((d.getUTCDay()+6)%7))).toISOString().slice(0,10);let o=W.get(k);if(!o){o={met:0,br:0};W.set(k,o)}o[x.v.st==='met'?'met':'br']++});
+    const wk=[...W.keys()].sort();chart('slaW',{type:'bar',ytitle:'tickets',stacked:true,data:{labels:wk.map(k=>'wk '+k.slice(8)+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+k.slice(5,7)-1]),datasets:[{label:'Met',data:wk.map(k=>W.get(k).met),backgroundColor:'#2BB3A3'},{label:'Breached',data:wk.map(k=>W.get(k).br),backgroundColor:CR}]},labelFmt:(v,c)=>{if(c.datasetIndex!==1)return '';const o=W.get(wk[c.dataIndex]);return o.met+o.br?fmt(o.met/(o.met+o.br)*100,0)+'%':''},options:{plugins:{datalabels:{display:true,anchor:'end',align:'end',color:'#191919',font:{size:9}}}}})}
+  const open=[];list.forEach(t=>{if(isDone(t))return;let worst=null;R.forEach(r=>{if(!slaMatch(t,r.when))return;const v=slaEval(r,t,E.get(+t.ticket_number),now);if(v&&['overdue','soon','ontrack'].includes(v.st)&&(!worst||v.left<worst.v.left))worst={r,v}});if(worst)open.push({t,...worst})});open.sort((a,b)=>a.v.left-b.v.left);
+  document.getElementById('slaO').innerHTML=open.length?table([{h:'#',k:'n',n:1},{h:'Subject',k:'s'},{h:'Assigned to',k:'a'},{h:'SLA',k:'r'},{h:'Due',k:'due'},{h:'Time left',k:'left',n:1,f:v=>(v<0?'<span class="red">':'')+(v<0?'−':'')+fmtDur(Math.abs(v))+(v<0?'</span>':'')},{h:'Escalation',k:'e'}],open.map(x=>{const e=slaEsc(x.t,now);return {n:x.t.ticket_number,s:x.t.subject,a:x.t.assigned_to||'—',r:x.r.name,due:csT(new Date(x.v.due).toISOString().slice(0,19).replace('T',' ')),left:x.v.left,e:e?'L'+e.level+' '+e.name.split(' – ')[0]:''}}),r=>slaOpen(r.n),{limit:30}):'<div class="small">No open tickets with a running SLA.</div>'}
+function slaOpen(n){CS.open=+n;CS.tab='conv';SUB.cs='tk';go('cs','tk');window.scrollTo(0,0)}
+function slaList(title,rows,r){drill(title,rows.map(x=>({n:x.t.ticket_number,s:x.t.subject,c:x.t.contact_name||'',co:x.t.company||'',a:x.t.assigned_to||'',ty:x.t.type||'',cat:x.t.category||'',st:SLAST[x.v.st][0],start:x.v.s,due:x.v.due,stop:x.v.stop,took:x.v.took,left:x.v.left})),
+  [{h:'Ticket',k:'n',n:1},{h:'Subject',k:'s'},{h:'Contact',k:'c'},{h:'Company',k:'co'},{h:'Assigned to',k:'a'},{h:'Type',k:'ty'},{h:'Category',k:'cat'},{h:'SLA status',k:'st'},{h:'Clock start',k:'start',f:v=>v?csT(new Date(v).toISOString().slice(0,19).replace('T',' ')):''},{h:'Due',k:'due',f:v=>v?csT(new Date(v).toISOString().slice(0,19).replace('T',' ')):''},{h:'Stopped',k:'stop',f:v=>v?csT(new Date(v).toISOString().slice(0,19).replace('T',' ')):''},{h:'Time taken',k:'took',n:1,f:v=>v==null?'':fmtDur(v)},{h:'Time left',k:'left',n:1,f:v=>v==null?'':(v<0?'−':'')+fmtDur(Math.abs(v))}],r2=>slaOpen(r2.n))}
+function slaEscList(i){const now=wallNow();const L=SLAV.data.T.map(t=>({t,e:slaEsc(t,now)})).filter(x=>x.e&&x.e.level===i);drill('Escalation level '+i+' – '+((SLA.esc.levels[i]||{}).name||''),L.map(x=>({n:x.t.ticket_number,s:x.t.subject,co:x.t.company||'',a:x.t.assigned_to||'',ty:x.t.type||'',age:x.e.age})),[{h:'Ticket',k:'n',n:1},{h:'Subject',k:'s'},{h:'Company',k:'co'},{h:'Assigned to',k:'a'},{h:'Type',k:'ty'},{h:'Open for',k:'age',n:1,f:v=>fmtDur(v)}],r=>slaOpen(r.n))}
+
+/* ---------- rules editor (admin) ---------- */
+async function pSLARules(){const pg=document.getElementById('pg');if(ME.role!=='admin'){pg.innerHTML='<div class="card empty">Only the admin can change SLA rules.</div>';return}
+  pg.innerHTML='<div class="card small">Loading…</div>';await Promise.all([slaCfg(true),csFacets().catch(()=>null)]);const C=JSON.parse(JSON.stringify(SLA));const fac=CS.fac||{},dk=slaDK();
+  const vals=k=>(k==='type'?fac.type:k==='category'?fac.category:k==='company'?fac.company:k==='assigned'?fac.assigned_to:k==='dom'?((fac.cf||{})[dk]||[]):k==='priority'?[['Low'],['Medium'],['High'],['Urgent']]:[]).map(x=>x[0]===''?'(blank)':x[0]);
+  const WK=[['type','Type'],['category','Category'],['dom',dk?csLbl(dk):'Domain'],['company','Company'],['assigned','Assigned to'],['priority','Priority']];
+  const whenHtml=(w,pre)=>WK.map(([k,l])=>`<label class="wl">${esc(l)}<select multiple size="4" data-w="${pre}|${k}">${vals(k).map(v=>`<option ${((w||{})[k]||[]).includes(v)?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`).join('');
+  const calOpt=v=>Object.entries(C.calendars).map(([k,c])=>`<option value="${esc(k)}" ${v===k?'selected':''}>${esc(c.name)}</option>`).join('');
+  const evOpt=v=>Object.entries(SLA_EVENTS).map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${esc(l)}</option>`).join('');
+  const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  pg.innerHTML=`<div class="card"><div class="tkhead"><div><h3 style="margin:0">SLA rules</h3><div class="small">Start from SOP LRPL/EDD/SOP/01 §6.3–6.4. Change anything; saving applies to everyone's SLA report straight away. Nothing is sent to Desk365.</div></div><div class="tkact"><button class="btn" id="srAdd">+ Add rule</button><button class="btn" id="srReset">Reset to SOP</button><button class="btn pri" id="srSave">Save rules</button></div></div></div>
+   ${C.rules.map((r,i)=>`<div class="card srule" data-i="${i}"><div class="tkhead"><div style="display:flex;gap:10px;align-items:center"><label class="chk"><input type="checkbox" data-r="on" ${r.on?'checked':''}> On</label><input data-r="name" value="${esc(r.name)}" class="srname"></div><button class="btn" data-del="${i}">Delete</button></div>
+     <div class="fgrid sr4"><label>Clock starts at<select data-r="start">${evOpt(r.start)}</select></label><label>Clock stops at<select data-r="stop">${evOpt(r.stop)}</select></label>
+      <label>Target<span class="tgt"><input type="number" min="0" step="0.5" data-r="hours" value="${esc(r.hours)}" ${r.nextDay?'disabled':''}> hours</span><span class="tgt2"><input type="checkbox" data-r="nextDay" ${r.nextDay?'checked':''}> or by end of next working day</span></label>
+      <label>Clock<select data-r="cal">${calOpt(r.cal)}</select></label><label>“Due soon” warning (hours before)<input type="number" min="0" step="0.5" data-r="warn" value="${esc(r.warn)}"></label>
+      <label>Ticket closed but stop event missing<select data-r="missing"><option value="exclude" ${r.missing!=='breach'?'selected':''}>Show as “Not logged” (not counted)</option><option value="breach" ${r.missing==='breach'?'selected':''}>Count as breached</option></select></label>
+      <label class="wide">Note<input data-r="note" value="${esc(r.note||'')}"></label></div>
+     <div class="small" style="margin:8px 0 4px">Applies to (leave empty = all tickets; Ctrl/⌘-click to pick several)</div><div class="wgrid">${whenHtml(r.when,'r'+i)}</div></div>`).join('')}
+   <div class="card"><h3>Escalation matrix</h3><div class="sub">For open tickets matching the filter: the level reached by how long the ticket has been open (cumulative hours). A level with 0 hours is the last level.</div>
+    <label class="chk"><input type="checkbox" id="seOn" ${C.esc.on?'checked':''}> Show on the SLA report</label>
+    <div class="fgrid sr4">${C.esc.levels.map((l,i)=>`<label>Level ${i}<input data-el="${i}|name" value="${esc(l.name)}"><span style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="number" min="0" step="0.5" data-el="${i}|hours" value="${esc(l.hours)}" style="width:90px"> hours</span></label>`).join('')}<label>Clock<select id="seCal">${calOpt(C.esc.cal)}</select></label></div>
+    <div class="small" style="margin:8px 0 4px">Applies to</div><div class="wgrid">${whenHtml(C.esc.when,'esc')}</div></div>
+   <div class="card"><h3>Calendars</h3><div class="sub">Calendar hours run 24×7. A working calendar counts only its days and hours (an overnight shift such as 19:01–07:59 belongs to the day it starts). Holidays: dates as YYYY-MM-DD separated by commas.</div>
+    ${Object.entries(C.calendars).map(([k,c])=>`<div class="fgrid sr4 calrow" data-cal="${esc(k)}"><label>Name<input data-c="name" value="${esc(c.name)}"></label><label>Days<span class="dows">${DOW.map((d,i)=>`<label class="chk"><input type="checkbox" data-c="d${i}" ${(c.days||[]).includes(i)?'checked':''}>${d}</label>`).join('')}</span></label><label>From<input type="time" data-c="start" value="${esc(c.start)}"></label><label>To<input type="time" data-c="end" value="${esc(c.end)}"></label><label style="grid-column:1/-1">Holidays<input data-c="holidays" value="${esc(c.holidays||'')}" placeholder="2026-12-25, 2027-01-01"></label></div>`).join('')}
+    <button class="btn" id="scAdd">+ Add calendar</button></div>`;
+  const collect=()=>{pg.querySelectorAll('.srule').forEach(el=>{const r=C.rules[+el.dataset.i];el.querySelectorAll('[data-r]').forEach(i=>{const k=i.dataset.r;r[k]=i.type==='checkbox'?i.checked:(['hours','warn'].includes(k)?+i.value||0:i.value)})});
+    pg.querySelectorAll('[data-w]').forEach(s=>{const [pre,k]=s.dataset.w.split('|');const v=[...s.selectedOptions].map(o=>o.value);const tgt=pre==='esc'?C.esc:C.rules[+pre.slice(1)];tgt.when=tgt.when||{};if(v.length)tgt.when[k]=v;else delete tgt.when[k]});
+    C.esc.on=document.getElementById('seOn').checked;C.esc.cal=document.getElementById('seCal').value;pg.querySelectorAll('[data-el]').forEach(i=>{const [n,k]=i.dataset.el.split('|');C.esc.levels[+n][k]=k==='hours'?+i.value||0:i.value});
+    pg.querySelectorAll('.calrow').forEach(el=>{const c=C.calendars[el.dataset.cal];c.days=[];el.querySelectorAll('[data-c]').forEach(i=>{const k=i.dataset.c;if(k[0]==='d'&&k.length===2){if(i.checked)c.days.push(+k[1])}else c[k]=i.value})})};
+  pg.querySelectorAll('[data-r="nextDay"]').forEach(c=>c.onchange=()=>{c.closest('.srule').querySelector('[data-r="hours"]').disabled=c.checked});
+  document.getElementById('srSave').onclick=async()=>{collect();const bad=C.rules.find(r=>!r.name.trim()||(!r.nextDay&&!(r.hours>0)));if(bad){toast('Each rule needs a name and a target above 0 hours (or “next working day”).');return}if(await slaSave(C))toast('SLA rules saved – the SLA report uses them now.','SLA rules')};
+  document.getElementById('srAdd').onclick=()=>{collect();C.rules.push({id:'r'+Date.now().toString(36),name:'New rule',on:true,when:{},start:'created',stop:'resolved',hours:24,nextDay:false,cal:'c24',warn:2,missing:'exclude',note:''});SLA=C;pSLARulesKeep(C)};
+  pg.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{collect();if(!confirm('Delete the rule “'+C.rules[+b.dataset.del].name+'”? It is removed when you save.'))return;C.rules.splice(+b.dataset.del,1);pSLARulesKeep(C)});
+  document.getElementById('srReset').onclick=()=>{if(!confirm('Replace all rules, the escalation matrix and calendars with the SOP defaults? Nothing is saved until you click Save rules.'))return;pSLARulesKeep(SLA_DEF())};
+  document.getElementById('scAdd').onclick=()=>{collect();C.calendars['k'+Date.now().toString(36)]={name:'New calendar',days:[1,2,3,4,5],start:'09:00',end:'18:00',holidays:''};pSLARulesKeep(C)}}
+/* re-render the editor with unsaved changes kept */
+function pSLARulesKeep(C){const real=slaCfg;slaCfg=async()=>{SLA=C;return C};pSLARules().finally(()=>{slaCfg=real})}
+go=(function(orig){return function(k,sub){try{const d=document.getElementById('drawer');if(d&&d.classList.contains('open'))closeDrill()}catch(e){}return orig(k,sub)}})(go);
 
 /* ================= boot ================= */
 buildNav();
