@@ -5878,8 +5878,8 @@ function rwRows(){const X=rwSet(),by=adjBy(),AIX=adjIndex();const near=(c,st,bas
  const NR=NOREASON();return X.rw.filter(i=>by==='both'||(by==='qc')===(G.cat[i]===1)).map(i=>{const c=G.L.cas[G.ci[i]],a=near(c,G.st[i],G.P[G.pi[i]].base,G.off[i]);
   return {i,u:G.u[i],dept:a?(a.dept||'(blank)'):NR,reason:a?(a.reason||'(blank)'):NR,rid:a?(a.rid||'(blank)'):NR,rname:a?(a.rname||a.rid||'(blank)'):NR}})}
 let P3={mode:'dept',path:[]};
-const DIMS={dept:{f:r=>r.dept,n:'responsible department'},reason:{f:r=>r.reason,n:'reason'},tech:{f:r=>r.rid,l:r=>r.rname,n:'responsible technician'}};
-const ORD={dept:['dept','reason','tech'],reason:['reason','tech'],tech:['tech','reason']};
+const DIMS={dept:{f:r=>r.dept,n:'responsible department'},reason:{f:r=>r.reason,n:'reason'},tech:{f:r=>r.rid,l:r=>r.rname,n:'responsible technician'},proc:{f:r=>G.P[G.pi[r.i]].base||'(blank)',n:'procedure step'}};
+const ORD={dept:['dept','reason','tech'],proc:['proc','reason','tech'],reason:['reason','tech'],tech:['tech','reason']};
 function aPareto3(){const host=document.getElementById('aPareto');if(!host)return;let rows=rwRows();const all=rows.length,allU=rows.reduce((s,r)=>s+r.u,0);
  const ord=ORD[P3.mode];P3.path.forEach(p=>{rows=rows.filter(r=>DIMS[p.d].f(r)===p.v)});const dim=ord[P3.path.length],D_=DIMS[dim];
  const M=new Map();rows.forEach(r=>{const k=D_.f(r);let o=M.get(k);if(!o){o={k,l:(D_.l||D_.f)(r),n:0,u:0,rows:[]};M.set(k,o)}o.n++;o.u+=r.u;o.rows.push(r)});
@@ -5889,7 +5889,7 @@ function aPareto3(){const host=document.getElementById('aPareto');if(!host)retur
  const go_=x=>{if(last)drill(P3.path.map(p=>p.l).concat([x.l]).join(' › '),rowsOut(x.rows),cols);else{P3.path.push({d:dim,v:x.k,l:x.l});aPareto3()}};
  window.__p3=(k)=>{if(k==='all')P3.path=[];else P3.path=P3.path.slice(0,+k);aPareto3()};window.__p3m=m=>{P3={mode:m,path:[]};aPareto3()};
  const crumbs=`<span class="crumb"><a onclick="__p3('all')">All</a>${P3.path.map((p,i)=>` › <a onclick="__p3(${i+1})">${esc(p.l)}</a>`).join('')}</span>`;
- const modes=`<span class="seg">${[['dept','By department'],['reason','By reason'],['tech','By responsible technician']].map(([k,l])=>`<button class="${P3.mode===k?'on':''}" onclick="__p3m('${k}')">${l}</button>`).join('')}</span>`;
+ const modes=`<span class="seg">${[['dept','By department'],['proc','By procedure step'],['reason','By reason'],['tech','By responsible technician']].map(([k,l])=>`<button class="${P3.mode===k?'on':''}" onclick="__p3m('${k}')">${l}</button>`).join('')}</span>`;
  const top=list.slice(0,25);
  host.innerHTML=`<div class="card"><h3 style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">Pareto of rework units – by ${D_.n} ${modes}</h3><div class="sub">${crumbs} · Same rework as the trend above (${byL}, ${fmt(allU)} units in ${fmt(all)} rework bookings). Bar = rework units, label = cumulative %. “${esc(NOREASON())}” = no adjustment was posted for that rework. ${last?'Click a bar for its bookings.':'Click a bar to open it by '+DIMS[ord[P3.path.length+1]].n+'.'}</div><div class="ch tall"><canvas id="ap1"></canvas></div><div id="ap1T"></div></div>`;
  chart('ap1',{type:'bar',ytitle:'rework units',data:{labels:top.map(x=>x.l),datasets:[{label:'Rework units',data:top.map(x=>x.u),backgroundColor:top.map(x=>x.k===NOREASON()?'#B9B3C4':CG)}]},
