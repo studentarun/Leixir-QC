@@ -5905,34 +5905,51 @@ adjSetBy=(function(orig){return function(b){if(PV()&&G)P3.path=[];return orig.ap
 /* ===================== v19 – Final QC capacity from actual book-offs by Analysts & Team Leaders (preview) ===================== */
 let CAPA=null;
 (function(){
-const ELIG=['analyst','team leader'];
 const nrm=s=>String(s||'').toLowerCase().replace(/^(dr|mr|ms|mrs)\.?\s+/,'').replace(/[^a-z0-9]+/g,' ').trim();
+const KEY=s=>String(s||'').trim().toUpperCase();
+/* Labtrac writes the technician as "L01558 - Amrita Kumari": the part before " - " is the employee code */
+const labCode=T=>{for(const v of [T.id,T.name]){const m=String(v||'').match(/^\s*([A-Za-z]*\d[\w]*)\s+-\s+/);if(m)return KEY(m[1])}return KEY(T.id)};
+let UAR=null,UAL=false;const NIL='Not in Users & access';
+const NILCAP=()=>{const v=+((CLOUDCFG.cap_nil||{}).cap);if(v>0)return v;try{const l=+localStorage.getItem('fqc_cap_nil');if(l>0)return l}catch(e){}return 20};
+window.capNilSet=async v=>{v=Math.round(+v);if(!(v>0)){toast('Enter a capacity above 0');return}try{localStorage.setItem('fqc_cap_nil',String(v))}catch(e){}
+ if(CLOUD&&ME&&ME.role==='admin'){CLOUDCFG.cap_nil={cap:v};await saveCfg('cap_nil',{cap:v})}toast('Capacity for people not in Users & access: '+v+' units / day');refresh()};
+let CAPR=(()=>{try{const v=JSON.parse(localStorage.getItem('fqc_cap_roles')||'null');if(Array.isArray(v)&&v.length)return new Set(v)}catch(e){}return new Set(['Analyst','Team leader'])})();
+window.capRole=r=>{if(CAPR.has(r))CAPR.delete(r);else CAPR.add(r);try{localStorage.setItem('fqc_cap_roles',JSON.stringify([...CAPR]))}catch(e){}refresh()};
+window.capRoleReset=()=>{CAPR=new Set(['Analyst','Team leader']);try{localStorage.removeItem('fqc_cap_roles')}catch(e){}refresh()};
+function loadUA(){if(UAL||!CLOUD||!SB)return;UAL=true;SB.from('users_access').select('*').then(({data})=>{UAR=new Map();(data||[]).forEach(u=>{if(u.emp_code)UAR.set(KEY(u.emp_code),u)});if(CUR==='rev')refresh()})}
+const RL=u=>u.role==='tl'&&!u.role_name?'Team leader':u.role==='tech'&&!u.role_name?'Analyst':u.role==='admin'?'Admin':u.role_name?((typeof RLBL!=='undefined'&&RLBL[u.role_name])||u.role_name):u.role;
 function roster(){let j;try{j=JSON.parse(localStorage.getItem('fqc_att_v1')||'{}')}catch(e){j={}}const emp=(j.settings||{}).emp||{},R={id:new Map(),nm:new Map()};
- const des={},nmOf={};Object.values(j.recs||{}).forEach(r=>{if(!r||!r.code)return;if(r.des)des[r.code]=r.des;if(r.name)nmOf[r.code]=r.name});((j.settings||{}).extraPeople||[]).forEach(x=>{if(x&&x.code&&!nmOf[x.code])nmOf[x.code]=x.name});
- new Set([...Object.keys(emp),...Object.keys(des)]).forEach(c=>{const o={code:c,name:nmOf[c]||c,des:des[c]||'',cap:+((emp[c]||{}).cap)||0};R.id.set(String(c).trim().toUpperCase(),o);if(o.name)R.nm.set(nrm(o.name),o)});return R}
+ const nmOf={};(STAFF||[]).forEach(s=>{if(s.emp_code)nmOf[KEY(s.emp_code)]=s.name});Object.values(j.recs||{}).forEach(r=>{if(r&&r.code&&r.name&&!nmOf[KEY(r.code)])nmOf[KEY(r.code)]=r.name});
+ const codes=new Set([...Object.keys(emp).map(KEY),...(UAR?[...UAR.keys()]:[])]);
+ codes.forEach(c=>{const u=UAR&&UAR.get(c);const cap=+((emp[c]||emp[Object.keys(emp).find(k=>KEY(k)===c)]||{}).cap)||0;const o={code:c,name:nmOf[c]||c,user:u||null,des:u?RL(u):'',ok:!!u&&(RL(u)==='Analyst'||RL(u)==='Team leader'),cap};R.id.set(c,o);if(o.name)R.nm.set(nrm(o.name),o)});return R}
 let FQI=null,FQG=null;const fq=()=>{if(FQG!==G){FQG=G;FQI=[];for(let i=0;i<G.n;i++)if(G.P[G.pi[i]].base==='Final QC')FQI.push(i)}return FQI};
 /* capacity per slot: each Analyst / TL counted once per clock hour in which they booked off Final QC, at capacity/day ÷ 8 */
-window.capAct=function(from,to,hourly,T0){if(!G)return null;const R=roster(),n=hourly?24:to-from+1;const cap=new Array(n).fill(0),oe=new Array(n).fill(0),out=new Array(n).fill(0);
- const seen=new Set(),ppl=[...Array(n)].map(()=>new Map()),skip=new Map();let any=false;
+window.capAct=function(from,to,hourly,T0){if(!G)return null;loadUA();if(CLOUD&&!UAR)return {cap:null,oe:[],out:[],ppl:[],skip:[],people:0,loading:true};const R=roster(),n=hourly?24:to-from+1;const cap=new Array(n).fill(0),oe=new Array(n).fill(0),out=new Array(n).fill(0);
+ const seen=new Set(),ppl=[...Array(n)].map(()=>new Map()),skip=new Map(),GR=new Map();let any=false;
  fq().forEach(i=>{const t=G.off[i];if(t==null)return;const k=hourly?Math.floor((t-T0)/3600000):opDay(t)-from;if(k<0||k>=n)return;const T=G.T[G.ti[i]]||{};
-  const p=R.id.get(String(T.id||'').trim().toUpperCase())||R.nm.get(nrm(T.name));const u=G.u[i]||0;out[k]+=u;
-  let why=null;if(!p)why='not in attendance roster';else if(!ELIG.includes(nrm(p.des)))why=p.des?'designation: '+p.des:'no designation';else if(!p.cap)why='no capacity / day set';
-  if(why){const key=T.name||T.id||'?';const o=skip.get(key)||{n:key,u:0,why};o.u+=u;skip.set(key,o);return}
-  oe[k]+=u;const hk=p.code+'|'+Math.floor((t-(hourly?T0:dayStartMs(from)))/3600000);if(!seen.has(hk)){seen.add(hk);cap[k]+=p.cap/8;any=true;const m=ppl[k];m.set(p.code,{n:p.name,c:p.cap,h:((m.get(p.code)||{}).h||0)+1})}});
- return {cap:any?cap:null,oe,out,ppl,skip:[...skip.values()].sort((a,b)=>b.u-a.u),people:new Set([...seen].map(x=>x.split('|')[0])).size}};
+  const nm=String(T.name||'').replace(/^\s*[A-Za-z]*\d[\w]*\s+-\s+/,'');const p=R.id.get(labCode(T))||R.nm.get(nrm(nm));const u=G.u[i]||0;out[k]+=u;
+  const q=p&&p.user?p:{code:(p&&p.code)||labCode(T),name:(p&&p.name)||nm||T.id,des:NIL,cap:NILCAP()};const grp=q.des||NIL;const g=GR.get(grp)||{u:0,ppl:new Set()};g.u+=u;g.ppl.add(q.code);GR.set(grp,g);
+  let why=null;if(!CAPR.has(grp))why=grp===NIL?'not in Users & access (code '+q.code+')':'role: '+grp;else if(!q.cap)why='no capacity / day set (Attendance → Settings → Employees)';
+  if(why){const key=String(T.name||T.id||'?');const o=skip.get(key)||{n:key,u:0,why};o.u+=u;skip.set(key,o);return}
+  const p2=q;oe[k]+=u;const hk=p2.code+'|'+Math.floor((t-(hourly?T0:dayStartMs(from)))/3600000);if(!seen.has(hk)){seen.add(hk);cap[k]+=p2.cap/8;any=true;const m=ppl[k];m.set(p2.code,{n:p2.name,c:p2.cap,h:((m.get(p2.code)||{}).h||0)+1,g:grp})}});
+ return {cap:any?cap:null,oe,out,ppl,skip:[...skip.values()].sort((a,b)=>b.u-a.u),people:new Set([...seen].map(x=>x.split('|')[0])).size,groups:GR}};
 window.capPick=function(from,to,hourly,sel,selNames){if(!PV()){CAPA=null;return capSeries(from,to,hourly,sel)}
  const isFQ=(selNames||[]).length===1&&/^final qc$/i.test(String(selNames[0]).trim());if(!isFQ){CAPA={none:'fq'};return null}
  CAPA=capAct(from,to,hourly,dayStartMs(from));return CAPA&&CAPA.cap};
-window.capLbl=h=>CAPA&&CAPA.cap?(h?'Capacity (Analysts & TLs at Final QC ÷ 8 h)':'Capacity (Analysts & TLs at Final QC)'):(h?'Capacity (planned ÷ 8 h)':'Capacity (planned)');
-window.capCols=h=>CAPA&&CAPA.cap?[{h:'Capacity (Analysts & TLs)',k:'c',n:1,d:1},{h:'OUT by Analysts & TLs',k:'oe',n:1},{h:'OUT vs capacity',k:'pc',n:1,f:v=>v==null?'–':fmt(v,0)+'%'}]:[{h:'Capacity (planned)',k:'c',n:1,d:h?1:0},{h:'OUT vs capacity',k:'pc',n:1,f:v=>v==null?'–':fmt(v,0)+'%'}];
+const SEL=()=>[...CAPR].join(' + ');
+window.capLbl=h=>CAPA&&CAPA.cap?(h?'Capacity ('+SEL()+' ÷ 8 h)':'Capacity ('+SEL()+')'):(h?'Capacity (planned ÷ 8 h)':'Capacity (planned)');
+window.capCols=h=>CAPA&&CAPA.cap?[{h:'Capacity ('+SEL()+')',k:'c',n:1,d:1},{h:'OUT by '+SEL(),k:'oe',n:1},{h:'OUT vs capacity',k:'pc',n:1,f:v=>v==null?'–':fmt(v,0)+'%'}]:[{h:'Capacity (planned)',k:'c',n:1,d:h?1:0},{h:'OUT vs capacity',k:'pc',n:1,f:v=>v==null?'–':fmt(v,0)+'%'}];
 window.capOut=(k,bo)=>CAPA&&CAPA.cap?CAPA.oe[k]:bo[k];
-window.capTxt=h=>PV()?'dotted = capacity of the Analysts and Team Leaders who booked off Final QC '+(h?'in that hour':'that day')+' (each person’s capacity / day ÷ 8 for every hour they booked off – shift planner and leave are not used). Other people’s Final QC is in OUT but not in capacity.':(h?'dotted = planned capacity (each person on shift in the shift planner: capacity ÷ 8 h).':'dotted = planned capacity (people on shift that day × their capacity).');
+window.capTxt=h=>PV()?'dotted = capacity of the people in the roles ticked below who booked off Final QC '+(h?'in that hour':'that day')+' (each person’s capacity / day ÷ 8 for every hour they booked off – shift planner and leave are not used). Other people’s Final QC is in OUT but not in capacity.':(h?'dotted = planned capacity (each person on shift in the shift planner: capacity ÷ 8 h).':'dotted = planned capacity (people on shift that day × their capacity).');
 const skipHtml=c=>c.skip.length?` <details style="display:inline"><summary style="display:inline;cursor:pointer;color:#663399">${c.skip.length} other${c.skip.length>1?'s':''} did Final QC – not counted</summary><div class="small">${c.skip.slice(0,40).map(s=>`${esc(s.n)} – ${fmt(s.u)} units (${esc(s.why)})`).join(' · ')}</div></details>`:'';
-window.capNoteA=c=>{if(!c)return '';if(c.none==='fq')return ' Capacity line is shown when the step is Final QC only.';if(!c.cap)return ' <b>No capacity line:</b> no Analyst or Team Leader with a “Capacity / day” booked off Final QC here – check designations (HRMS upload) and Attendance → Settings → Employees.'+skipHtml(c);
- return ` Capacity: ${c.people} Analyst${c.people>1?'s':''} / Team Leaders counted.`+skipHtml(c)};
+const chips=c=>{const G_=c.groups||new Map();const all=[...new Set(['Analyst','Team leader',...G_.keys(),...CAPR])].sort((a,b)=>{const o=x=>x==='Analyst'?0:x==='Team leader'?1:x===NIL?3:2;return o(a)-o(b)||a.localeCompare(b)});
+ const def=CAPR.size===2&&CAPR.has('Analyst')&&CAPR.has('Team leader');
+ return `<div class="capf" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px"><b style="font-size:12px">Capacity counts – role (Users &amp; access):</b>${all.map(r=>{const g=G_.get(r);return `<span class="chip ${CAPR.has(r)?'on':''}" style="border:1px solid #d9d3e6;border-radius:16px;padding:3px 10px;cursor:pointer;font-size:12px;${CAPR.has(r)?'background:#f4eff9;border-color:#663399;color:#663399;font-weight:600':''}" onclick="capRole('${esc(r).replace(/'/g,"\\'")}')">${CAPR.has(r)?'✓ ':''}${esc(r)}${r===NIL?' ('+NILCAP()+' / day each)':''}${g?` · ${g.ppl.size} people · ${fmt(g.u)} u`:''}</span>`}).join('')}${def?'':'<a href="#" onclick="capRoleReset();return false" style="font-size:12px">reset to Analyst + Team leader</a>'}<span style="font-size:12px;margin-left:8px">Capacity / day for each person not in Users &amp; access <input type="number" min="1" step="1" value="${NILCAP()}" style="width:70px;padding:2px 6px" onchange="capNilSet(this.value)"></span></div>`};
+window.capNoteA=c=>{if(!c)return '';if(c.none==='fq')return ' Capacity line is shown when the step is Final QC only.';if(c.loading)return ' Loading Users & access…';if(!c.cap)return ' <b>No capacity line:</b> nobody in the ticked roles with a “Capacity / day” (Attendance → Settings → Employees) booked off Final QC here.'+skipHtml(c)+chips(c);
+ return ` Capacity: ${c.people} ${c.people>1?'people':'person'} counted (${esc(SEL())}).`+skipHtml(c)+chips(c)};
 capNote=(function(orig){return function(cp){return PV()?capNoteA(CAPA):orig(cp)}})(capNote);
 /* hover: who is counted in the hour */
-window.capWho=k=>{if(!CAPA||!CAPA.ppl||!CAPA.ppl[k])return '';const m=[...CAPA.ppl[k].values()];return m.length?m.map(p=>p.n+' ('+fmt(p.c)+(p.h>1?' × '+p.h+' h':'')+')').join(' · '):''};
+window.capWho=k=>{if(!CAPA||!CAPA.ppl||!CAPA.ppl[k])return '';const m=[...CAPA.ppl[k].values()];return m.length?m.map(p=>p.n+(p.g&&p.g!=='Analyst'&&p.g!=='Team leader'?' ['+p.g+']':'')+' ('+fmt(p.c)+(p.h>1?' × '+p.h+' h':'')+')').join(' · '):''};
 })();
 
 /* ================= boot ================= */
