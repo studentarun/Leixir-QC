@@ -5874,9 +5874,22 @@ async function accSave(){const old=A2();const what=[];if(old.on!==D.on)what.push
 (function(){
 buildNav=(function(orig){return function(){const a=NAV.find(n=>n[0]==='adj');if(a){if(!a._o)a._o=a[2].map(x=>x.slice());a[2]=PV()?[['daily','Adjustments'],...a._o.filter(x=>x[0]!=='daily'&&x[0]!=='par')]:a._o.map(x=>x.slice());if(PV()&&SUB.adj==='par')SUB.adj='daily'}return orig.apply(this,arguments)}})(buildNav);
 /* rework rows in view (same set as the trend), each with the adjustment that gives its reason */
-function rwRows(){const X=rwSet(),by=adjBy(),AIX=adjIndex();const near=(c,st,base,t)=>{let b=null;(AIX.P.get(c+'|'+st+'|'+base)||[]).forEach(a=>{const d=Math.abs(a.t-t);if(d<3*86400000&&(!b||d<b.d))b={a,d}});return b&&b.a};
- const NR=NOREASON();return X.rw.filter(i=>by==='both'||(by==='qc')===(G.cat[i]===1)).map(i=>{const c=G.L.cas[G.ci[i]],a=near(c,G.st[i],G.P[G.pi[i]].base,G.off[i]);
-  return {i,u:G.u[i],dept:a?(a.dept||'(blank)'):NR,reason:a?(a.reason||'(blank)'):NR,rid:a?(a.rid||'(blank)'):NR,rname:a?(a.rname||a.rid||'(blank)'):NR}})}
+let MC=null;
+function rwMeta(i){if(!MC||MC.G!==G||MC.A!==A||MC.n!==A.length)MC={G,A,n:A.length,m:new Map(),AIX:adjIndex()};let o=MC.m.get(i);if(o)return o;
+ const c=G.L.cas[G.ci[i]],base=G.P[G.pi[i]].base,t=G.off[i];let b=null;(MC.AIX.P.get(c+'|'+G.st[i]+'|'+base)||[]).forEach(a=>{const d=Math.abs(a.t-t);if(d<3*86400000&&(!b||d<b.d))b={a,d}});const a=b&&b.a,NR=NOREASON();
+ o={dept:a?(a.dept||'(blank)'):NR,reason:a?(a.reason||'(blank)'):NR,rid:a?(a.rid||'(blank)'):NR,rname:a?(a.rname||a.rid||'(blank)'):NR,proc:base||'(blank)'};MC.m.set(i,o);return o}
+window.TF=window.TF||{dept:'',proc:'',reason:'',tech:''};
+const TFK=[['dept','Responsible department',o=>o.dept,o=>o.dept],['proc','Procedure step',o=>o.proc,o=>o.proc],['reason','Reason',o=>o.reason,o=>o.reason],['tech','Responsible technician',o=>o.rid,o=>o.rname]];
+const tfPass=(o,upto)=>TFK.slice(0,upto).every(([k,,f])=>!TF[k]||f(o)===TF[k]);
+const tfOn=()=>TFK.some(([k])=>TF[k]);
+rwSet=(function(orig){return function(){const X=orig.apply(this,arguments);if(!(PV()&&G)||!tfOn())return X;const f=i=>tfPass(rwMeta(i),4);return Object.assign({},X,{rw:X.rw.filter(f),rr:X.rr.filter(f)})}})(rwSet);
+window.__rwSetAll=function(){const s=TF;window.TF={dept:'',proc:'',reason:'',tech:''};try{return rwSet()}finally{window.TF=s}};
+function tfBar(){const X=__rwSetAll(),by=adjBy();const rows=X.rw.filter(i=>by==='both'||(by==='qc')===(G.cat[i]===1)).map(i=>rwMeta(i));
+ /* cascade: each list only offers values present under the selections to its left; drop a selection that no longer exists */
+ let html='';TFK.forEach(([k,l,f,lf],ix)=>{const m=new Map();rows.filter(o=>tfPass(o,ix)).forEach(o=>{const v=f(o);const e=m.get(v)||{v,l:lf(o),n:0};e.n++;m.set(v,e)});if(TF[k]&&!m.has(TF[k]))TF[k]='';
+  const opts=[...m.values()].sort((a,b)=>b.n-a.n);html+=`<label class="f" style="min-width:170px;max-width:260px">${l}<select onchange="TF.${k}=this.value;${TFK.slice(ix+1).map(([k2])=>'TF.'+k2+'=\'\';').join('')}refresh()"><option value="">All (${opts.length})</option>${opts.map(o=>`<option value="${esc(o.v)}" ${TF[k]===o.v?'selected':''}>${esc(o.l)} (${fmt(o.n)})</option>`).join('')}</select></label>`});
+ return `<div class="tfbar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:6px 0 4px">${html}${tfOn()?'<button class="btn sm" onclick="TF={dept:\'\',proc:\'\',reason:\'\',tech:\'\'};refresh()">Clear</button><span class="small" style="color:#663399">Filtered – trend and Pareto show only this rework; Final QC units (denominator) stay the same.</span>':''}</div>`}
+function rwRows(){const X=rwSet(),by=adjBy();return X.rw.filter(i=>by==='both'||(by==='qc')===(G.cat[i]===1)).map(i=>Object.assign({i,u:G.u[i]},rwMeta(i)))}
 let P3={mode:'dept',path:[]};
 const DIMS={dept:{f:r=>r.dept,n:'responsible department'},reason:{f:r=>r.reason,n:'reason'},tech:{f:r=>r.rid,l:r=>r.rname,n:'responsible technician'},proc:{f:r=>G.P[G.pi[r.i]].base||'(blank)',n:'procedure step'}};
 const ORD={dept:['dept','reason','tech'],proc:['proc','reason','tech'],reason:['reason','tech'],tech:['tech','reason']};
@@ -5890,15 +5903,15 @@ function aPareto3(){const host=document.getElementById('aPareto');if(!host)retur
  window.__p3=(k)=>{if(k==='all')P3.path=[];else P3.path=P3.path.slice(0,+k);aPareto3()};window.__p3m=m=>{P3={mode:m,path:[]};aPareto3()};
  const crumbs=`<span class="crumb"><a onclick="__p3('all')">All</a>${P3.path.map((p,i)=>` › <a onclick="__p3(${i+1})">${esc(p.l)}</a>`).join('')}</span>`;
  const modes=`<span class="seg">${[['dept','By department'],['proc','By procedure step'],['reason','By reason'],['tech','By responsible technician']].map(([k,l])=>`<button class="${P3.mode===k?'on':''}" onclick="__p3m('${k}')">${l}</button>`).join('')}</span>`;
- const top=list.slice(0,25);
- host.innerHTML=`<div class="card"><h3 style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">Pareto of rework units – by ${D_.n} ${modes}</h3><div class="sub">${crumbs} · Same rework as the trend above (${byL}, ${fmt(allU)} units in ${fmt(all)} rework bookings). Bar = rework units, label = cumulative %. “${esc(NOREASON())}” = no adjustment was posted for that rework. ${last?'Click a bar for its bookings.':'Click a bar to open it by '+DIMS[ord[P3.path.length+1]].n+'.'}</div><div class="ch tall"><canvas id="ap1"></canvas></div><div id="ap1T"></div></div>`;
+ const top=list.slice(0,25);const bySeg=`<span class="seg">${[['qc','Final QC'],['int','Internal'],['both','Both (total)']].map(([k,l])=>`<button class="${by===k?'on':''}" onclick="adjSetBy('${k}')">${l}</button>`).join('')}</span>`;
+ host.innerHTML=`<div class="card"><h3 style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">Pareto of rework units – by ${D_.n} ${bySeg} ${modes}</h3><div class="sub">${crumbs} · Same rework as the trend above (${byL}, ${fmt(allU)} units in ${fmt(all)} rework bookings). Bar = rework units, label = cumulative %. “${esc(NOREASON())}” = no adjustment was posted for that rework. ${last?'Click a bar for its bookings.':'Click a bar to open it by '+DIMS[ord[P3.path.length+1]].n+'.'}</div><div class="ch tall"><canvas id="ap1"></canvas></div><div id="ap1T"></div></div>`;
  chart('ap1',{type:'bar',ytitle:'rework units',data:{labels:top.map(x=>x.l),datasets:[{label:'Rework units',data:top.map(x=>x.u),backgroundColor:top.map(x=>x.k===NOREASON()?'#B9B3C4':CG)}]},
   labelFmt:(v,c)=>fmt(top[c.dataIndex].cum,0)+'%',options:{plugins:{datalabels:{display:()=>top.length<=30,anchor:'end',align:'end',color:'#191919',font:{size:9}}}},
   tips:{footer:it=>{const x=top[it[0].dataIndex];return `${fmt(x.n)} rework bookings\n${fmt(x.pu,1)}% of rework units · cumulative ${fmt(x.cum,1)}%`}},click:i=>setTimeout(()=>go_(top[i]),0)});
  document.getElementById('ap1T').innerHTML=table([{h:D_.n[0].toUpperCase()+D_.n.slice(1),k:'l'},{h:'Rework bookings',k:'n',n:1},{h:'Rework units',k:'u',n:1},{h:'% of rework bookings',k:'p',n:1,f:v=>fmt(v,1)+'%'},{h:'% of rework units',k:'pu',n:1,f:v=>fmt(v,1)+'%'},{h:'Cumulative %',k:'cum',n:1,f:v=>fmt(v,1)+'%'}],list,go_,{total:{l:'Total',n:list.reduce((s,x)=>s+x.n,0),u:list.reduce((s,x)=>s+x.u,0),p:100,pu:100}})}
 window.aPareto3=aPareto3;
 go=(function(orig){return function(k,sub){if(PV()&&k==='adj'&&(sub==='par'||(!sub&&SUB.adj==='par')))sub='daily';return orig.call(this,k,sub)}})(go);
-aDaily=(function(orig){return function(){if(!(PV()&&G))return orig.apply(this,arguments);const el=document.getElementById('aDaily');if(!el)return;adjTrend2(el,adjRows(),{title:'Adjustments – rework % trend',id:'at'});aPareto3()}})(aDaily);
+aDaily=(function(orig){return function(){if(!(PV()&&G))return orig.apply(this,arguments);const el=document.getElementById('aDaily');if(!el)return;adjTrend2(el,adjRows(),{title:'Adjustments – rework % trend',id:'at'});try{const h=el.querySelector('.card h3');if(h)h.insertAdjacentHTML('afterend',tfBar())}catch(e){console.warn(e)}aPareto3()}})(aDaily);
 adjSetBy=(function(orig){return function(b){if(PV()&&G)P3.path=[];return orig.apply(this,arguments)}})(adjSetBy);
 })();
 
